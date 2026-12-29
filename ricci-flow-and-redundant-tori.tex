@@ -1,0 +1,3792 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.17in,textheight=9.05in,centering,
+            headsep=15pt,headheight=14pt]{geometry}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,microtype,xcolor,tikz}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\definecolor{ink}{RGB}{22,60,93}
+\definecolor{seam}{RGB}{149,64,34}
+\usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+            pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{bookmarksdepth=2,pdfauthor={Tseng},
+  pdftitle={Diameter growth and redundant tori in three-dimensional Ricci flow},
+  pdfsubject={Negative answers to Bamler's Questions 1.6 and 1.7},
+  pdfkeywords={Ricci flow, diameter growth, geometric decomposition,
+               circle bundles, graph manifolds, hyperbolic collars}}
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}
+  \LARGE\bfseries\@title\par\smallskip
+  \normalfont\large Negative answers to Bamler's Questions 1.6 and 1.7\par
+\end{center}}
+\renewcommand{\@setauthors}{\begin{center}\large\authors\par\end{center}}
+\makeatother
+\allowdisplaybreaks[2]
+\emergencystretch=1.6em
+\setlength{\parindent}{1.35em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\T}{\mathbb T}
+\newcommand{\SLt}{\widetilde{\mathrm{SL}}_2(\R)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dA}{\,\mathrm dA}
+\newcommand{\gh}{\widehat G}
+\newcommand{\nn}{\widehat\nabla}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Area}{\operatorname{area}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\scal}{\operatorname{scal}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title[Diameter growth and redundant tori in Ricci flow]{Diameter growth and redundant tori\\
+in three-dimensional Ricci flow}
+\author{Tseng}
+\date{}
+\thanks{\textbf{AI Disclosure:} The author selected the problem.
+AI developed the proof and wrote the manuscript.}
+
+\begin{document}
+\begin{abstract}
+We construct immortal Ricci flows with curvature \(O(t^{-1})\) and
+diameter comparable to \(\sqrt t\log t\) on every principal circle
+bundle over a closed oriented surface of genus \(g\ge2\).
+The empty torus system gives a geometric decomposition, yet the least
+number of torus regions in Bamler's quantitative decomposition is
+\(3g-3\) at late times. The curvature and diameter estimates
+persist under smooth perturbations that are small in \(C^0\), without
+any symmetry assumption. The sharp count also persists if the
+perturbed initial metric is normalized. On graph manifolds we obtain arbitrarily large sharp
+counts while keeping two tori in the minimal system. We realize
+all nine metric and topological conditions in each example.
+The proof uses a dissipation estimate on degenerating hyperbolic
+surfaces and a comparison by local averaging where the fiber
+direction changes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Consider a long region foliated by small two-tori in a
+three-dimensional Ricci flow. If the circle fibers at its two ends
+have the same slope, one can join the adjacent Seifert fibrations
+across the region. Can one do this while keeping the resulting piece
+of diameter \(O(\sqrt t)\)? Bamler identified this possibility of a
+redundant torus in \cite[pp.~764--765]{BI}. We show that the region
+can have length comparable to \(\sqrt t\log t\), even on a single
+circle bundle. We also determine the least number of such regions
+among all choices satisfying the quantitative requirements.
+
+\subsection{The two questions}
+We use the numbering and quantifiers in the published introduction
+to Bamler's series on long-time behavior \cite[Theorem~1.4(e) and
+Questions~1.6--1.7]{BI}. On an aspherical component \(M_0\) of the
+smooth tail, part~(e) separates long torus regions \(E_{i,t}\) from
+pieces \(M_{j,t}\) of bounded diameter in the metric \(t^{-1}G(t)\).
+Product regions represent cutting tori. We paraphrase the questions on p.~765.
+\begin{enumerate}[label=\textbf{Question 1.\arabic*.},start=6,leftmargin=7.4em,itemsep=3pt,topsep=5pt]
+\item Can the regions be chosen so that the associated
+geometric decomposition is minimal?
+\item If the geometric decomposition has a single
+component, does some \(C<\infty\) satisfy
+\(\diam_t M_0<C\sqrt t\) for every \(t\ge T\)?
+\end{enumerate}
+Both answers are negative. In the circle bundle examples the
+minimal system is empty, so the single-component hypothesis holds
+even before any cutting. We recall the full requirements in
+Section~\ref{sec:conditions}.
+
+\subsection{Main results}
+All flows in the three theorems are smooth on closed orientable
+three-manifolds and require no surgery. We write \(p_t\) for the number
+of \emph{product} regions and \(k_t\) for the number of complementary
+pieces. A twisted interval bundle does not count towards \(p_t\).
+A pair of counts is \emph{sharp} if it is realized with all the
+requirements of \cite[Theorem~1.4(e)]{BI} and each count is a lower
+bound for every admissible choice once \(t\) is sufficiently large,
+for each fixed \(\mu>0\) and finite \(B(\mu)\). The realizing choices
+use only products.
+
+\begin{mainthm}[Circle bundles]\label{thm:main}
+Let \(N\to\Sigma_g\) be a principal circle bundle of any Euler
+number over a closed connected oriented surface of genus \(g\ge2\).
+There is a circle-invariant immortal Ricci flow \(G(t)\) with
+normalized initial conditions and precise cutoff in Bamler's sense,
+satisfying
+\begin{equation}\label{eq:main}
+ \sup_N|\Rm_{G(t)}|\le\frac{C}{1+t}\quad(t\ge0),\qquad
+ c\sqrt t\log t\le\diam_{G(t)}N\le C\sqrt t\log t\quad(t\ge2)
+\end{equation}
+for some \(0<c<C<\infty\). The sharp counts are
+\[
+             (k_t,p_t)=(2g-2,3g-3).
+\]
+The complementary pieces can be taken to be circle bundles over
+truncated pairs of pants.
+\end{mainthm}
+
+\begin{mainthm}[Stability on circle bundles]\label{thm:open}
+On every bundle of Theorem~\ref{thm:main} one can choose a smooth
+normalized invariant initial metric \(G_\circ\) and \(\gamma>0\)
+such that every smooth metric \(G_0\) with
+\[
+           \|G_0-G_\circ\|_{C^0(G_\circ)}<\gamma
+\]
+generates an immortal Ricci flow satisfying \eqref{eq:main}.
+If \(G_0\) is normalized, the flow also satisfies the precise cutoff
+condition and has the same sharp counts as in Theorem~\ref{thm:main}.
+The normalized metrics in this ball contain a nonempty \(C^2\)-open set.
+The constants in \eqref{eq:main} may depend on \(G_0\).
+\end{mainthm}
+
+The perturbation need not preserve any circle action. Openness of
+the set of smooth initial metrics giving nonsingular flows in the
+\(C^0\) topology was already stated by Bamler in his earlier preprint
+\cite[Corollary~1.4]{B13}. The point of Theorem~\ref{thm:open}
+is persistence of the two-sided diameter estimate and both optimal
+counts. We prove the long-time comparison directly.
+
+\begin{mainthm}[Graph manifolds]\label{thm:graph}
+For all integers \(d,r\ge1\) there is a closed orientable graph manifold
+whose minimal geometric decomposition has \(2d\) tori and \(2d\)
+Seifert blocks. Each block is a product of a circle with an oriented
+surface of genus \(r\) with two boundary components. The fiber slopes
+at each gluing torus intersect once. There is an immortal Ricci flow
+on this manifold with normalized initial conditions and precise
+cutoff, satisfying \eqref{eq:main}, with sharp counts
+\[
+                     (k_t,p_t)=(4d,2d(r+2)).
+\]
+\end{mainthm}
+
+For \(d=1\) the least number of products exceeds the number of
+minimal tori by \(2r+2\). The topology varies with \(r\).
+In all three theorems we may avoid complementary pieces that are
+products of a torus with an interval or twisted interval bundles.
+Thus the examples allow the choice asked for in
+\cite[Question~1.5]{BI}. The argument does not settle that question
+for general flows.
+
+\subsection{The mechanism and earlier work}
+List's extended Ricci flow \cite{List} and Lott's dimensional reduction
+\cite[(4.10)]{L10} provide the equations on a surface. For warped
+products, Lott and \v Se\v sum \cite[Theorem~1.1(ii) and (iv)]{LS}
+proved immortality, curvature decay and asymptotic control on the
+thick part when the base has negative Euler characteristic. They
+explicitly suggested that in the absence of the diameter bound a
+geodesic might pinch slowly \cite[Remark~2.20]{LS}. The construction
+below realizes that scenario simultaneously on every cuff of a
+pants decomposition. The connection curvature in a nontrivial bundle
+contributes a decaying error.
+
+On a genus-two surface take two pairs of pants with three short
+common geodesics, called cuffs. Give the circle fibers nearly
+constant but different lengths over the two pants. The logarithm
+\(u\) of the relative radius then has substantial variance and very
+small Dirichlet energy \(E\). Ordinary diffusion on a fixed connected
+surface would eventually erase the difference. Here the dissipation
+identity of \cite[(2.31)]{LS} contains the additional term
+\(\int|\dd u|^4\). If the two means differ by order \(a\), this
+term controls \(a^4\) times the total cuff length. Tapering the means
+in unit strips then bounds \(a^2 E\) by the full dissipation, with a
+constant uniform in the lengths. Consequently the total loss of
+variance is small, the gap persists and the lengths decay
+exponentially in logarithmic time. The resulting collars have width
+comparable to \(\log t\) in the rescaled metric.
+
+Figure~\ref{fig:examples} shows where the long regions occur in
+the two basic manifolds. For the lower bounds we map the evolving
+manifold to the indicated graph. Small images of individual orbits
+detect the branching, while the first Betti number detects cycles.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  cuff/.style={draw=ink,line width=1.1pt},
+  glue/.style={draw=seam,line width=1.3pt,dash pattern=on 4pt off 2pt},
+  vertex/.style={draw=ink,line width=.85pt,circle,fill=white,
+                 inner sep=0pt,minimum size=5.6mm,font=\small},
+  block/.style={draw=ink!36,line width=.45pt,fill=ink!4,rounded corners=10pt}]
+  \draw[block] (-.6,-1.12) rectangle (3.72,1.12);
+  \draw[cuff] (0,0) .. controls (1.04,1.06) and (2.08,1.06) .. (3.12,0);
+  \draw[cuff] (0,0)--(3.12,0);
+  \draw[cuff] (0,0) .. controls (1.04,-1.06) and (2.08,-1.06) .. (3.12,0);
+  \node[vertex] at (0,0) {\(+\)};
+  \node[vertex] at (3.12,0) {\(-\)};
+  \node[font=\small] at (1.56,-1.5) {One circle bundle};
+  \begin{scope}[xshift=5.7cm]
+    \foreach \x in {0,3.75} {
+      \draw[block] (\x-.85,-1.12) rectangle (\x+.85,1.12);
+      \draw[cuff] (\x,.66) .. controls (\x-.68,.32) and (\x-.68,-.32) .. (\x,-.66);
+      \draw[cuff] (\x,.66) .. controls (\x+.68,.32) and (\x+.68,-.32) .. (\x,-.66);
+    }
+    \foreach \y/\sign in {.66/+,-.66/-} {
+      \draw[glue] (0,\y)--(3.75,\y);
+      \node[vertex] at (0,\y) {\(\sign\)};
+      \node[vertex] at (3.75,\y) {\(\sign\)};
+    }
+    \node[font=\small] at (1.875,-1.5) {Two Seifert pieces};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two examples before taking covers. Each vertex represents
+a circle bundle over a truncated pair of pants. Its sign records the
+initial value of \(u\) away from the collars. Each edge represents
+a long torus region. The shaded sets are the pieces of the minimal
+decomposition. Only the dashed edges change the fiber direction.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Structure of the proof}
+Sections~\ref{sec:pants}--\ref{sec:pinching} prove the growth
+estimates in Theorem~\ref{thm:main}. Together with
+Section~\ref{sec:conditions} they give the two negative answers.
+Sections~\ref{sec:models} and~\ref{sec:count} construct all the
+quantitative data and prove optimality. None of this uses a
+perturbation theorem.
+
+In Section~\ref{sec:open} we prove Theorem~\ref{thm:open} by comparing
+the flow on successive short intervals with invariant flows. We
+adapt the short-orbit averaging and Ricci--DeTurck restart method
+of Lott \cite[\S\S1.3, 4, 6--7]{L26}. His work treats torus bundles
+in the Euclidean, Nil and Sol cases. Here the orbits are circles,
+and the key quantities to preserve at each restart are the variance
+and the signs of the means on the individual pants.
+
+Theorem~\ref{thm:graph} uses the comparison lemma of
+Section~\ref{sec:open} but does not assume stability of the graph
+manifold flows. Sections~\ref{sec:graph-example}--\ref{sec:iteration}
+construct local averages, control their derivatives at each restart
+and estimate the transition between the two fiber directions.
+Sections~\ref{sec:multi-pinching}--\ref{sec:gmodels} recover the
+pinching on each side and join the models across the seams.
+Section~\ref{sec:scope} places the diameter bound among the Thurston
+geometries. Appendix~\ref{app:formulation} discusses two separate
+issues about the scope of the printed hypotheses.
+
+\section{The quantitative decomposition and the diameter obstruction}
+\label{sec:conditions}
+
+\subsection{Admissible choices}
+
+In the published formulation \cite[Theorems~1.1 and 1.4]{BI}, for each
+surgery model there is a continuous \(\delta:[0,\infty)\to(0,1)\).
+The flow on
+\([0,T_{\max})\), \(T_{\max}\le\infty\), has normalized initial conditions
+and \(\delta(t)\)-precise cutoff. For the long-time question take
+\(T_{\max}=\infty\). After some \(T<\infty\) the flow is smooth on a
+closed orientable manifold with aspherical components. Fix such a component
+\(M_0\). Part~(e) applies when none of (a)--(d) holds, thus excluding
+closed hyperbolic manifolds, the flat, Nil and Sol models in (b)--(d)
+and their specified finite quotients. There is one function
+\(\eps:[T,\infty)\to(0,1)\) tending to zero. There is a finite \(A_0\)
+depending only on the topology of \(M_0\). For each \(\mu>0\) there are
+\(a(\mu)>0\) and finite \(B(\mu),T_0(\mu)\), allowed to depend on the
+flow, such that for \emph{every} \(t\ge T_0(\mu)\) one can choose a metric
+\(G'_t\) and finitely many pairwise disjoint regions \(E_{i,t}\). The metric must be
+\((1+\mu)\)-bilipschitz and \(\mu\)-close in \(C^{\lfloor\mu^{-1}\rfloor}\)
+to the time slice. We use \emph{admissible} for choices with
+this approximation and all of (e1)--(e9) on pp.~763--764 of \cite{BI}.
+
+Here is the list in our notation. Write \(m_t\) for the total number
+of regions (thus \(m_t\ge p_t\)) and \(M_{j,t}\), \(1\le j\le k_t\), for the closures of
+the components of their complement. The hyperbolic pieces are
+\(H_1,\ldots,H_p\), with their finite-volume hyperbolic metrics.
+The notation \(H_j^{(b)}\) means truncation of each cusp along
+a horotorus of area \(b\). Write \(I=[0,1]\) and
+\(r_\mu=\lfloor\mu^{-1}\rfloor\).
+\begin{enumerate}[label=\textup{(e\arabic*)},leftmargin=2.9em,
+                  itemsep=2pt,topsep=4pt,parsep=0pt]
+\item Each \(E_{i,t}\) is a product \(\T^2\times I\) or a twisted
+interval bundle over the Klein bottle. Its generic tori are
+incompressible in \(M_0\).
+\item There are \(k_t\ge p\) components, ordered so that
+\(\operatorname{Int} M_{j,t}\cong H_j\) for \(j\le p\).
+For \(j>p\) there is a Seifert fibration
+\(M_{j,t}\to\Sigma_{j,t}\) over an orbifold with boundary
+and only cone singularities.
+\item For every \(i\), \(\diam_t E_{i,t}>\mu^{-1}\sqrt t\).
+\item For every \(j\), \(\diam_t M_{j,t}<B(\mu)\sqrt t\).
+\item On a product there are product coordinates in which torus
+translation preserves \(G'_t\). The orbits have diameter
+\(<\mu\sqrt t\) and second fundamental form of norm
+\(<B(\mu)t^{-1/2}\) in both metrics. On a twisted bundle the same
+is required on its product double cover.
+\item For \(j\le p\) a diffeomorphism \(H_j^{(\eps(t))}\to M_{j,t}\)
+pulls \((4t)^{-1}G(t)\) back to within \(\eps(t)\) of the hyperbolic
+metric in \(C^{\lfloor\eps(t)^{-1}\rfloor}\).
+\item For \(j>p\) the Seifert fibers have diameter
+\(<\eps(t)\sqrt t\) and are orbits of an isometric \(S^1\)-action
+for \(G'_t\). For some orbifold metric \(g''_{j,t}\) on the base,
+the projection from \((M_{j,t},G'_t)\) is a submersion
+(Riemannian in our examples). The geodesic curvature
+of the fibers in both metrics is bounded by \(B(\mu)t^{-1/2}\)
+and base curvature by \(B(\mu)t^{-1}\). Here the two total-space
+metrics are even \(\eps(t)\)-close in \(C^{r_\mu}\).
+\item The areas of the bases for \(j>p\) are individually
+\(>a(\mu)t\) and sum to less than \(A_0t\).
+\item Every component of
+\(M_0\setminus\operatorname{Int}\big(\bigcup_{j=1}^p M_{j,t}\big)\)
+diffeomorphic to \(\T^2\times I\) is an \(E_{i,t}\).
+\end{enumerate}
+Both (e3) and (e4) use \(G(t)\) and the same fixed \(\mu\) at all sufficiently late times.
+
+On a closed component with \(p=0\), (e6) and (e9) are vacuous.
+We use \(\|F\|_{C^i(g)}=\sum_{j=0}^i\sup|\nabla_g^jF|_g\).
+We verify both the stated closeness in the original metrics and
+the same inequalities after rescaling both by \(t^{-1}\),
+using \(t^{-1}G(t)\) as background in the latter case
+(cf.\ \cite[p.~762, footnote~2]{BI}). We give ambient lower bounds
+and intrinsic upper bounds for diameters. In particular the estimates
+are independent of which of these conventions is used.
+
+\subsection{Minimality on a circle bundle}
+
+In \cite[Definition~2.7]{BC}, a geometric decomposition of a compact
+orientable irreducible three-manifold with torus boundary, possibly empty,
+is a collection of disjoint smoothly embedded incompressible two-tori.
+Each complementary component must be complete finite-volume hyperbolic
+up to diffeomorphism, or admit a Seifert fibration extending regularly
+to the closure of each end. Minimality means that no proper subcollection
+still works. A minimal system is unique up to isotopy
+\cite[p.~897]{BC}. Each product \(E_{i,t}\) represents a tubular
+neighborhood of a cutting torus \cite[p.~764]{BI}. Question~1.6
+of \cite[p.~765]{BI} asks whether the associated geometric
+decomposition can be chosen minimal.
+
+For the bundle \(N\) of Theorem~\ref{thm:main} the empty system
+qualifies. The bundle sequence gives
+\begin{equation}\label{eq:fund}
+ 1\longrightarrow \Z\longrightarrow\pi_1 N
+ \longrightarrow\pi_1\Sigma_g\longrightarrow 1 ,
+\end{equation}
+with central fiber, and all higher homotopy groups vanish. In particular
+\(N\) is irreducible by \cite[Proposition~2.3]{BC}.
+The inverse image of an essential simple closed curve is an incompressible
+torus, by \eqref{eq:fund} and the corresponding sequence over the curve.
+Thus \(N\) cannot be closed hyperbolic. Indeed commuting nontrivial
+elements of a torsion-free cocompact hyperbolic lattice preserve a common
+axis and generate a cyclic group. The surface group quotient is not
+virtually solvable, since it surjects onto a nonabelian free group.
+This excludes the virtually solvable alternatives (b)--(d).
+
+There is a point to check about the twisted interval bundles allowed in
+(e1). No nonidentity element of \(\pi_1 N\) is conjugate to its inverse.
+For a nontrivial projection to the surface group a conjugator would reverse a translation axis
+and fix a point on it. The remaining possibility in \(\pi_1N\) is a
+central element of order at most two in the infinite cyclic kernel of
+\eqref{eq:fund}. In the Klein bottle group
+\(\langle x,y\mid xyx^{-1}=y^{-1}\rangle\), the generic torus of the
+twisted interval bundle has group \(\langle x^2,y\rangle\). Its injection
+is therefore impossible. Every \(E_{i,t}\) is a product neighborhood of
+an actual cutting torus. Minimality forces \(m_t=0\).
+
+\begin{corollary}\label{cor:negative}
+Bamler's Questions~1.6 and~1.7 both have negative answers, already
+for nonsingular flows on \(\Sigma_2\times S^1\).
+\end{corollary}
+
+\begin{proof}[Deduction from Theorem~\ref{thm:main}]
+Take \(g=2\) and Euler number zero. The lower bound in
+\eqref{eq:main} gives \(\diam_t N/\sqrt t\to\infty\), which
+disproves the bound in Question~1.7. If a minimal admissible
+choice existed, the preceding argument would give \(m_t=0\) and
+\(M_{1,t}=N\). Fix even one \(\mu>0\). For every finite
+\(B(\mu)\) the same lower bound contradicts (e4) for all sufficiently
+large \(t\). This proves the assertion about Question~1.6.
+The nonminimal data of Theorem~\ref{thm:main} ensure that the
+requirements themselves are simultaneously satisfiable.
+\end{proof}
+
+Conversely, a bound on \(D_t/\sqrt t\), where \(D_t=\diam_t M_0\),
+excludes every \(E_{i,t}\) in an admissible choice for sufficiently
+small fixed \(\mu\), by (e3). This is immediate for ambient diameter.
+Even for intrinsic diameter in an interval bundle \(E\), every point
+is within intrinsic distance \(D_t\) of the boundary, by first exit
+along a path to a boundary point. The closed \(D_t\)-neighborhoods
+of the one or two boundary components thus cover \(E\) and, if there
+are two, meet by connectedness. Each boundary component has diameter
+in \(E\) at most \(\mu\sqrt t\) by (e5), using the double cover in the
+twisted case. Thus the intrinsic diameter is at most
+\(4D_t+2\mu\sqrt t\), again contradicting (e3) for small \(\mu\).
+For any larger \(\mu\), one can use those same data for a smaller
+\(\mu'\le\mu\), retaining \(\eps\) and \(A_0\) and using the constants
+at \(\mu'\). In particular, whenever admissible choices exist in
+case~(e), the diameter bound is equivalent to being able to take
+\(m_t=0\). If the minimal system is empty and twisted bundles are
+excluded, both statements are equivalent to admissible minimality.
+
+\subsection{Why smooth flows satisfy the cutoff hypothesis}
+\label{sec:cutoff}
+We record the normalization once for use in all three theorems.
+Given a smooth immortal flow on a closed orientable three-manifold,
+replace it by
+\begin{equation}\label{eq:rescale}
+ G(t)=\Lambda^2 G_{\rm old}(t/\Lambda^2).
+\end{equation}
+For \(\Lambda\) sufficiently large the initial metric has
+\(|\Rm|<1\) and every unit ball has volume greater than half the
+volume of the Euclidean unit ball, by uniform small-ball asymptotics.
+These are precisely the bounds in \cite[Definition~2.12]{BA}.
+
+For any smooth such flow, the nonsurgical clause of
+\cite[Definitions~2.10--2.11]{BA} requires completeness and
+\(t^{-1}\)-positive curvature. The latter means that at each point,
+for some \(X>0\),
+\[
+  \sec\ge-X,\qquad \scal\ge-3/(2t),\qquad
+  \scal\ge 2X\big(\log(2Xt)-3\big).
+\]
+Choose a fixed \(X\) greater than an absolute sectional curvature
+bound on the first unit time interval. Both scalar lower thresholds
+tend to \(-\infty\) as \(t\downarrow0\), so the inequalities hold
+for all small positive times. Preservation, as stated immediately
+after \cite[Definition~2.10]{BA}, applies from any such time to
+any later finite time. Completeness follows from compactness.
+The remaining conditions concern surgery times and are vacuous.
+Thus any of the prescribed cutoff functions works. Parabolic
+enlargement changes only the constants in \eqref{eq:main}.
+
+\section{Collars and dissipation on degenerating surfaces}\label{sec:pants}
+
+Let \((\Sigma,k)\) be a compact oriented hyperbolic surface of
+curvature \(-1\), possibly with geodesic boundary, cut into pairs of
+pants along a marked family of internal geodesics. We call all pants
+boundaries cuffs, distinguishing the external cuffs in
+\(\partial\Sigma\). We only need decompositions with distinct
+boundary curves on each pair of pants. In the boundary case we can
+work in the hyperbolic double. We use geodesic realization of an
+essential multicurve and the description of hyperbolic pants by
+right-angled hexagons \cite[Proposition~6.2.1, Lemma~6.2.2 and
+Corollary~6.3.23]{M}. Write \(\ell_i\) for the cuff lengths and
+\(L\) for the sum over internal cuffs, counted once each.
+
+\subsection{A uniform estimate on one pair of pants}
+
+\begin{lemma}[Collars, cores and the Neumann inequality]\label{lem:collar}
+For an absolute \(\lambda_*>0\) and each \(0<\lambda\le\lambda_*\),
+if all \(\ell_i\) are sufficiently small relative to \(\lambda\), the
+following assertions hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.1em,itemsep=2pt]
+\item The cuffs have disjoint collars, one-sided at the boundary, \(|r|\le R_i+2,\ \alpha\in\R/\Z\)
+with
+\begin{equation}\label{eq:collar}
+ k=\dd r^2+w_i(r)^2\dd\alpha^2,\qquad
+ w_i(r)=\ell_i\cosh r,\quad R_i=\arcosh(\lambda/\ell_i)>3.
+\end{equation}
+\item The intrinsic \(k\)-diameter of each pair of pants with its open
+half-collars \(0\le |r|<R_i\) removed is at most \(C(\lambda)\).
+Its remaining area, summing over its own cuffs, is \(2\pi-\sum_i\ell_i\sinh R_i\).
+\item If \(k\le h\le4k\), then on each untruncated pair of pants \(P\)
+one has, for every smooth function \(v\),
+\begin{equation}\label{eq:poincare}
+ \int_P |v-v_P|^2\dA_h\le C\int_P|\dd v|_h^2\dA_h,\qquad
+ v_P=\frac{1}{\Area_h P}\int_P v\dA_h .
+\end{equation}
+The constant here is absolute.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the two isometric right-angled hexagons making up a pair of pants,
+the alternating cuff sides have lengths \(s_i=\ell_i/2\). The common
+perpendicular between sides \(i,j\) has length \(d_{ij}\), where, for
+\(\{i,j,l\}=\{1,2,3\}\),
+\[
+ \cosh d_{ij}=\frac{\cosh s_l+\cosh s_i\cosh s_j}
+                       {\sinh s_i\sinh s_j}.
+\]
+Indeed in the hyperboloid model take outward unit spacelike normals to
+the three alternate lines containing the common perpendiculars.
+The two lines adjacent to cuff \(i\) have normals with inner product
+\(-\cosh s_i\), as is seen along their common normal segment.
+
+If \(n\) is normal to the line containing \(d_{ij}\) and \(n_i,n_j\)
+are the other two normals,
+the endpoints of \(d_{ij}\) are, up to a common sign, the normalized projections
+\[
+ \frac{n_i+\cosh s_i\,n}{\sinh s_i},\qquad
+ \frac{n_j+\cosh s_j\,n}{\sinh s_j}.
+\]
+Their negative inner product gives the formula.
+
+It follows uniformly, with no restriction on ratios, that
+\(d_{ij}=\log(1/\ell_i)+\log(1/\ell_j)+O(1)\).
+In particular the opposite-side estimate below remains uniform when
+one cuff degenerates much faster than either of the others.
+Any point on the opposite perpendicular \(jl\) has distance at least
+\((d_{ij}+d_{il}-d_{jl})/2\) from cuff side \(i\), by two triangle
+inequalities. Indeed, if the point divides that perpendicular into
+segments of lengths \(x,d_{jl}-x\), its distance from side \(i\)
+is at least both \(d_{ij}-x\) and \(d_{il}-(d_{jl}-x)\).
+The normal rectangle over side \(i\) is bounded laterally
+by the adjacent perpendiculars. Thus these rectangles extend to
+\(R_i+2\) and are disjoint for \(\lambda_*\) small enough, since
+\(R_i\le\log(2\lambda/\ell_i)\). Gluing gives \eqref{eq:collar}.
+The area formula follows by integration and Gauss--Bonnet.
+The truncated hexagon has connected boundary of length
+\(\sum_{i<j}(d_{ij}-R_i-R_j)+3\lambda/2\), bounded in terms of
+\(\lambda\). The distance of any point to that boundary is bounded
+absolutely, since an inscribed hyperbolic disk has area at most the
+hexagon area \(\pi\). Paths to and along the boundary give (ii).
+
+For (iii), first work in \(k\). Let \(\Omega\subset P\) have smooth
+relative boundary transverse to the cuffs, with interior perimeter
+\(p\), excluding portions on the cuffs. We claim
+\begin{equation}\label{eq:cheeger}
+ \min\{\Area_k\Omega,\,2\pi-\Area_k\Omega\}\le\pi p .
+\end{equation}
+For \(p\ge1\) this is immediate. Otherwise each boundary arc with
+endpoints on cuffs stays in a single half-collar and has both endpoints
+on the same cuff. In the orthonormal frame parallel along that cuff
+and extended by normal parallel transport, the connection one-form
+has norm \(|\tanh r|\le1\). Along any portion of a cuff bounding \(\Omega\), the induced
+orientation is the boundary orientation of \(P\). Thus the tangent
+to the cuff has the same angle in this frame immediately before
+and after each excursion along an interior boundary arc. Consequently
+the signed geodesic curvature integral along the arc,
+including the two exterior turns where it meets the cuff, differs from
+a multiple of \(2\pi\) by at most its length. This follows by writing
+the signed curvature as the derivative of the tangent angle plus the
+connection one-form evaluated on the tangent.
+
+The same estimate holds for each closed interior boundary curve.
+A null-homotopic curve in the closed ambient surface lifts to the hyperbolic plane.
+Any other one lifts closed to the hyperbolic cylinder of its cyclic
+subgroup. Use the same frame along a line in the plane or the core of
+the cylinder, with global signed normal coordinate \(r\).
+Complete cuff components have zero geodesic curvature. Gauss--Bonnet
+now yields
+\(\dist(\Area_k\Omega,2\pi\Z)\le p\), proving \eqref{eq:cheeger}.
+For a median \(m\) of \(v\) in \(k\)-area, coarea and \eqref{eq:cheeger}
+applied to the superlevel sets of \(w=(v-m)_\pm^2\) give
+\[
+ \int_P w\dA_k\le\pi\int_P|\dd w|_k\dA_k
+ \le 2\pi\left(\int_P w\dA_k\right)^{1/2}
+            \left(\int_{\{w>0\}}|\dd v|_k^2\dA_k\right)^{1/2}.
+\]
+Almost every positive level is regular also on the cuffs. Sum the
+two resulting estimates, use metric comparison and minimize the
+left side over constants in the metric \(h\).
+\end{proof}
+
+\subsection{From a gap in the means to dissipation}
+The estimate on one pair of pants controls oscillations there.
+Across an internal cuff we need a lower bound on the energy required
+to connect two distinct means. For a function \(u\) on \((\Sigma,h)\)
+put
+\begin{equation}\label{eq:energy-def}
+ E=\int_\Sigma |\dd u|_h^2\dA_h,\qquad
+ Q=\int_\Sigma\big((\Delta_h u)^2+|\dd u|_h^4\big)\dA_h,\qquad
+ \V=\min_{s\in\R}\int_\Sigma (u-s)^2\dA_h.
+\end{equation}
+We take \(\Delta=\Div\nabla\). The variance \(\V\) is unnormalized.
+
+\begin{proposition}[Dissipation across short cuffs]\label{prop:coercive}
+There are absolute \(L_*,\delta_*,c_*>0\) and \(C<\infty\) with
+the following property. Suppose every cuff has length at most
+\(L_*\), \(k\le h\le4k\), \(0<a\le1\), \(|u|\le2a\) and
+\(E\le\delta_*a^2\). Require the smooth function \(u\) to have
+zero normal derivative on \(\partial\Sigma\) if it is nonempty.
+Suppose that across each internal cuff the two adjacent
+\(h\)-means \(m_+,m_-\) of \(u\) satisfy
+\(\abs{m_+-m_-}\ge a/2\). Then
+\begin{equation}\label{eq:coercive}
+ a^2 L\le CE,\qquad a^4 L\le C\int_\Sigma|\dd u|_h^4\dA_h,
+ \qquad Q\ge c_*a^2 E.
+\end{equation}
+For two pairs of pants the mean condition follows from
+\(\V\ge4\pi a^2\).
+\end{proposition}
+
+\begin{proof}
+Fix a small absolute \(\lambda\) in Lemma~\ref{lem:collar} and
+then \(L_*\) small enough for that lemma. In the two-pants case,
+writing \(A_\pm\) for the \(h\)-areas, we have
+\[
+ \V=\sum_{\pm}\int_{P_\pm}(u-m_\pm)^2\dA_h
+        +\frac{A_+A_-}{A_++A_-}(m_+-m_-)^2
+ \le CE+4\pi(m_+-m_-)^2 .
+\]
+Here \(2\pi\le A_\pm\le8\pi\) and we used \eqref{eq:poincare}.
+The variance hypothesis thus gives the required gap after decreasing
+\(\delta_*\).
+
+Now work with any number of pants and label the two sides of
+each internal cuff locally by \(+,-\).
+
+On its collar write \(U(r)=\int_0^1u(r,\alpha)\,\dd\alpha\),
+taking \(r>0\) into \(P_+\). In the two strips \(R_i-1\le |r|\le R_i\),
+\(w_i\ge e^{-1}\lambda\). Hence \eqref{eq:poincare} and averaging
+give radii \(r_\pm\) in the respective strips with
+\(|U(r_\pm)-m_\pm|\le C\sqrt E\). Decreasing \(\delta_*\) again,
+the difference between these circle averages is at least \(c'a\).
+For \(p=2,4\), H\"older's inequality gives
+\begin{align*}
+ c'a
+ &\le \int_{r_-}^{r_+}\int_0^1|\partial_r u|\,\dd\alpha\,\dd r\\
+ &\le C\left(\int_{\text{collar }i}|\dd u|_h^p\dA_h\right)^{1/p}
+   \left(\int_{-\infty}^{\infty}(\ell_i\cosh r)^{-1/(p-1)}
+                      \,\dd r\right)^{1-1/p}.
+\end{align*}
+The last factor is \(C_p\ell_i^{-1/p}\). Summing the resulting
+\(p\)-th power estimates proves the first two inequalities.
+
+To recover the whole energy, set \(v=m_P\) on each pair of pants
+\(P\) except in the unit strips along its internal cuffs. In each
+such strip set \(v=m_P|r|\). This gives a Lipschitz function on
+\(\Sigma\). Those strips have total area \(O(L)\). By
+\eqref{eq:poincare} and the quadratic estimate just proved,
+\[
+ \norm{\dd v}_{L^2(h)}\le Ca\sqrt L,\qquad
+ \norm{u-v}_{L^2(h)}\le C\big(\sqrt E+a\sqrt L\big)\le C\sqrt E .
+\]
+Integration by parts, with zero boundary term, now gives
+\begin{align*}
+ E&=-\int_\Sigma (u-v)\Delta_hu\dA_h+
+             \int_\Sigma\langle\dd v,\dd u\rangle_h\dA_h\\
+  &\le C\sqrt E\big(\sqrt Q+a\sqrt L\big)
+   \le C a^{-1}\sqrt{EQ}.
+\end{align*}
+Here the last step uses the quartic estimate on \(L\). This proves
+the final assertion.
+\end{proof}
+
+For Theorem~\ref{thm:main} we use the closed genus-two double of
+one pair of pants, marking its three gluing curves. In every
+hyperbolic metric their geodesic representatives still separate the
+surface into two pants \(P_\pm\), each incident to all three cuffs.
+In this case \(L=\ell_1+\ell_2+\ell_3\).
+
+\section{Invariant flow on a circle bundle}\label{sec:flows}
+
+\subsection{Initial data}
+Choose a hyperbolic pair of pants with all three cuffs of length
+\(b>0\) and double it to obtain \((\Sigma,k_0)\). Take \(h_0=2k_0\),
+of scalar curvature \(-1\) and area \(A_*=8\pi\). For small \(b\) use
+the collars \eqref{eq:collar} with \(r>0\) on the positive copy.
+Choose a smooth odd function \(\zeta\) with \(|\zeta|\le1\) and
+\(\zeta(r)=1\) for \(r\ge1\). Set
+\[
+ u_0=a\zeta(r)\quad\text{on the collars},\qquad
+ u_0=\pm a\quad\text{on the respective remaining regions}.
+\]
+Constants below can depend on this fixed cutoff. The formula
+\(w_i'/w_i=\tanh r\) gives \(\norm{\nabla^j u_0}_\infty\le C_j a\)
+for all \(j\ge1\), independently of \(b\). By oddness and the area of
+the unit strips,
+\begin{equation}\label{eq:small-data}
+ E(0)\le Ca^2 b,\qquad \V(0)\ge a^2(A_*-Cb).
+\end{equation}
+
+Write the circle as \(\R/(2\pi\Z)\). On a principal circle bundle
+\(\pi:N\to\Sigma\) take a connection \(\omega_0\) of constant curvature
+density \(f_0\), so \(\dd\omega_0=f_0\dd A_{h_0}\), suppressing base
+pullbacks throughout. Indeed one can replace the curvature of any
+connection by its average multiple of the area form, since the
+difference is exact. In particular \(|f_0|=2\pi|e|/A_*\) for Euler
+number \(e\), by the usual transition-function formula, or by
+integrating the connection potentials on a disk and its complement
+and applying Stokes' theorem. For \(e=0\) take the product connection.
+Start the flow at
+\begin{equation}\label{eq:start}
+ G(0)=h_0+\rho^2 e^{2u_0}\omega_0^2,\qquad
+ 0<\rho\le1,\qquad \eta=\rho|f_0|.
+\end{equation}
+We will choose \(a\) small, then \(b\) small depending on \(a\), then
+\(\eta\le b^2\) by the choice of \(\rho\). In estimates preceding those
+choices, \(C,c,C_j\) denote uniform positive constants that may change
+at each occurrence. In particular they are independent of the small
+lengths \(b,\rho\).
+
+\subsection{Equations on the surface}
+The maximal compact Ricci flow from \eqref{eq:start} exists and is
+unique, and a finite maximal time would entail unbounded curvature
+\cite[\S3.1]{KL}. Uniqueness preserves the circle action.
+Set \(\tau=\log(1+t)\) and normalize by \(e^{-\tau}\). An invariant
+metric determines its base metric, horizontal distribution and circle
+radius. Pull the normalized flow back by the equivariant diffeomorphisms
+generated in \(\tau\) by the negative horizontal gradient of the
+logarithm of its radius. The result can be written
+\begin{equation}\label{eq:hat}
+ \gh=h+\sigma^2\omega^2,\qquad
+ \sigma=\rho e^{u-\tau/2},\qquad
+ \dd\omega=f\,\dd A_h,\qquad z=\sigma f,\qquad T=z^2 .
+\end{equation}
+Here \(\omega\) evaluates to one on the circle generator and the base
+objects depend on \(\tau\). Dots denote \(\tau\)-derivatives. With
+\(R=2K_h\) and with the Hodge star on the oriented base, the equations
+are
+\begin{equation}\label{eq:reduced}
+ \boxed{\begin{aligned}
+ \dot h&=-(R+1)h+2\dd u\otimes\dd u+Th,\\
+ \dot u&=\Delta_h u-\tfrac12T,\\
+ \dot\omega&=*(\dd f+2f\,\dd u).
+ \end{aligned}}
+\end{equation}
+
+We give the calculation to fix the gauge and the coefficients in
+\cite[(4.10)]{L10}. Let \(J\) be rotation through \(\pi/2\), so
+\(\dd A_h(X,Y)=h(JX,Y)\) and \((*\beta)(X)=-\beta(JX)\) for a
+one-form \(\beta\). Identify base fields with their invariant
+horizontal lifts, let \(V\) be the positive unit vertical field, and
+write \(\nn,\nabla\) for the two Levi-Civita connections. The vertical
+part of \([X,Y]\) is \(-z\,\dd A_h(X,Y)V\), and
+\([X,V]=-\dd u(X)V\). The Koszul formula gives
+\begin{equation}\label{eq:koszul}
+\begin{aligned}
+ \nn_X Y&=(\nabla_XY)^H-\tfrac z2\dd A_h(X,Y)V,&
+ \nn_XV&=\tfrac z2 JX,\\
+ \nn_V X&=\tfrac z2 JX+\dd u(X)V,&
+ \nn_VV&=-\nabla u.
+\end{aligned}
+\end{equation}
+With curvature convention \(\widehat{\mathcal R}(X,Y)=
+[\nn_X,\nn_Y]-\nn_{[X,Y]}\), substitution in an oriented base frame
+\(X_1,X_2\) orthonormal and normal at the point gives
+\begin{equation}\label{eq:curvature}
+\begin{aligned}
+ \widehat K(X_1,X_2)&=K_h-\tfrac34 T,\\
+ \gh(\widehat{\mathcal R}(X,V)V,Y)
+   &=-\Hess u(X,Y)-\dd u(X)\dd u(Y)+\tfrac14T h(X,Y),\\
+ \widehat{\mathcal R}(X_1,X_2)V&=-\tfrac12\nabla z-z\nabla u .
+\end{aligned}
+\end{equation}
+For example, in the first line the vertical term of
+\(\nn_{X_1}X_2\) contributes \(-T/4\) and the bracket contributes
+\(-T/2\). In the third line differentiating \(zJX_i/2\) gives the
+gradient term and the bracket gives \(-z\nabla u\).
+
+The gauged equation is
+\(\dot{\gh}=-2\Ric_{\gh}-\gh-\Lie_{(\nabla u)^H}\gh\).
+The horizontal Ricci tensor is
+\(\Ric_h-\Hess u-\dd u\otimes\dd u-Th/2\), and the vertical
+component is \(-\Delta_h u-|\dd u|^2+T/2\). The mixed component
+\(\Ric_{\gh}(\,\cdot\,,V)\) is
+\(-*(\dd z+2z\,\dd u)/2\). The three components of the Lie derivative
+are \(2\Hess u,2|\dd u|^2,z*\dd u\), respectively. The mixed component
+of \(\dot{\gh}\) is \(\sigma\dot\omega\). This proves the reduced system
+\eqref{eq:reduced}.
+
+Use the notation
+\[
+ D=|\dd u|_h^2,\qquad S=R-D,\qquad Z=1+S,\qquad
+ \PP=\partial_\tau-\Delta_h .
+\]
+Then \(\partial_\tau\dd A_h=(-Z+T)\dd A_h\), so differentiating
+\(\dd\omega=f\dd A_h\) gives
+\(
+ \PP f=2\langle\dd u,\dd f\rangle+(2\Delta_hu+Z-T)f.
+\)
+In the product \(z=\sigma f\) the first-order terms cancel, giving
+\begin{equation}\label{eq:z}
+ \PP z=z\big(2\Delta_hu-2D+R+\tfrac12-\tfrac32 T\big).
+\end{equation}
+The scalar equation used below is
+\begin{equation}\label{eq:scalar}
+ \PP Z=-Z+Z^2+D^2+2(\Delta_hu)^2
+       -TS-\Delta_h T+\langle\dd u,\dd T\rangle .
+\end{equation}
+Indeed, omitting the \(T\)-terms and the normalization, the List
+identity \cite[Lemma~3.2]{List}, in the notation of \cite[(2.13)--(2.16)]{LS}, for
+\(\dot h=-2\Ric_h+2\dd u\otimes\dd u,\ \dot u=\Delta_h u\) is
+\(\PP S=2|\Ric_h-\dd u\otimes\dd u|^2+2(\Delta_hu)^2\).
+The first summand is \(S^2+D^2\) in dimension two. Normalization adds
+\(S\), and the extra variations \(Th,-T/2\) change \(\dot R\) by
+\(-TR-\Delta_h T\) and \(\dot D\) by
+\(-TD-\langle\dd u,\dd T\rangle\), proving \eqref{eq:scalar}.
+
+For clarity, one can also obtain the undamped identity directly.
+Under the variation \(2\dd u\otimes\dd u\) the scalar curvature
+changes by
+\[
+ -2\Ric_h(\nabla u,\nabla u)
+ +2\Div\Div(\dd u\otimes\dd u)-2\Delta D .
+\]
+Using \(\Div(\dd u\otimes\dd u)=(\Delta u)\dd u+\tfrac12\dd D\)
+and Bochner's formula reduces this to
+\(2(\Delta u)^2-2|\Hess u|^2-4\Ric_h(\nabla u,\nabla u)\).
+Under the full unnormalized system with \(T=0\),
+\((\partial_t-\Delta)D=-2|\Hess u|^2-2D^2\).
+Subtracting and using the Ricci flow scalar evolution gives the
+displayed identity for \(S\).
+
+\subsection{Bounds independent of the collapsing lengths}
+\begin{proposition}[Uniform curvature control]\label{prop:global}
+For all sufficiently small \(a>0\), for \(b\) small enough to define
+the collars and \(\eta\le a^2\), the flow is immortal. Throughout the
+flow one has
+\begin{align}
+ &|R+1|\le\tfrac18,\quad |u|\le2a,\quad |z|\le C\eta e^{-\tau/4},
+ \quad Z\ge-C(a^2+\eta)e^{-\tau/4},\label{eq:pinch}\\
+ &|\nabla^j R|_h+|\nabla^j u|_h+|\nabla^j z|_h\le C_j\quad(j\ge0),
+ \qquad |\Rm_{\gh}|\le C .\label{eq:regular}
+\end{align}
+One may also require \(\sec_{\gh}\ge-1\) and
+\(\scal_{\gh}\ge-3/2\).
+\end{proposition}
+
+\begin{proof}
+Start on the maximal initial interval on which
+\begin{equation}\label{eq:bootstrap}
+ |R+1|\le\tfrac18,\qquad
+ |\dd u|,\ |\Hess u|,\ |z|,\ |\dd z|\le 1/100 .
+\end{equation}
+These bounds are strict initially by the choice of data. On this
+interval the coefficient in \eqref{eq:z} is at most \(-1/4\), because
+\(|\Delta_hu|\le\sqrt2\,|\Hess u|\). The maximum principle in
+\eqref{eq:z} and \eqref{eq:reduced} gives
+\[
+ |z|\le e^a\eta e^{-\tau/4},\qquad
+ -a-C\eta^2\le u\le a .
+\]
+
+We detail why derivative estimates here require no injectivity
+radius. The curvature blocks \eqref{eq:curvature} give
+\(|\Rm_{\gh}|\le C\), hence \(|\Rm_{G(t)}|\le C/(1+t)\).
+At \(t=0\) all covariant derivatives of the total curvature are bounded
+independently of \(b,\rho\). Indeed \(K_{h_0}\) is constant and the
+derivatives of \(u_0,z_0\) are uniformly bounded. In
+\eqref{eq:koszul}, differentiation of invariant horizontal tensors
+adds only the base derivatives and contractions with \(z,\dd u\),
+the metric and \(J\). This applies to vertical differentiation as
+well, since the components are invariant. Iteration on
+\eqref{eq:curvature} gives the initial bounds.
+
+Apply the derivative estimates of Shi \cite{Shi} in the form
+\cite[Theorem~D.1]{KL}. On \(0<t\le1\) use radius one and the
+initial bounds through the desired order. For \(t\ge1\) use
+\([t/2,t]\), radius \(\sqrt{t/2}\), and only the curvature bound.
+In both applications the space domain is the entire compact manifold,
+the curvature bound is \(C\) times inverse radius squared, and the time
+duration is at most radius squared. In the notation of that theorem
+take \(K\ge1\) a common scaled curvature bound, \(\alpha=K\),
+\(l=m\) on the first interval and \(l=0\) on the second. The initial
+bounds give \(K'\) in each case. After rescaling and pullback we obtain
+\begin{equation}\label{eq:shi}
+ |\nn^j\Rm_{\gh}|\le C_j\qquad(j\ge0).
+\end{equation}
+
+To pass from \eqref{eq:shi} to the base, take \(m\) horizontal
+derivatives of each block
+in \eqref{eq:curvature}. Comparing the base derivative of a block to
+the corresponding block of \(\nn^m\Rm_{\gh}\) costs derivatives of
+the full curvature of order at most \(m-1\) and base derivatives of
+\(z\) of order at most \(m-1\), by the first line of
+\eqref{eq:koszul}. Given bounds through order \(m+1\) on \(u\) and
+\(m\) on \(z\), the three blocks therefore bound
+\(\nabla^m R,\nabla^{m+2}u,\nabla^{m+1}z\), respectively. Induction
+starting at \(m=0\) gives \eqref{eq:regular} on this interval.
+
+For a tensor \(F\) on the complete base, Taylor expansion in a
+parallel frame along geodesics gives
+\[
+ \norm{\nabla F}_\infty\le C\left(r^{-1}\norm{F}_\infty+
+                               r\norm{\nabla^2 F}_\infty\right)
+ \quad (r>0).
+\]
+The segments need not minimize. Optimizing and applying this to
+\(u,\dd u,z\) in turn yields
+\[
+ |\dd u|\le C a^{1/2},\qquad |\Hess u|\le C a^{1/4},\qquad
+ |\dd z|\le C\eta^{1/2} e^{-\tau/8}.
+\]
+In particular \(|T|+|\dd T|+|\Hess T|\le C\eta e^{-\tau/4}\).
+The last three terms of \eqref{eq:scalar} are bounded in absolute value
+by \(C\eta e^{-\tau/4}\). Since \(Z(0)=-D(0)\ge-Ca^2\),
+comparison with \(\dot y=-y-C\eta e^{-\tau/4}\) gives the stated
+lower bound on \(Z\). At \(Z\ge0\) we have \(Z\le1/8\) by
+\eqref{eq:bootstrap}, and
+\[
+ \PP Z\le-\tfrac78 Z+C(a^{1/2}+\eta).
+\]
+Thus \(Z\le C(a^{1/2}+\eta)\). As \(R+1=Z+D\), all bounds in
+\eqref{eq:bootstrap} improve strictly for \(a\) sufficiently small.
+They persist to the maximal time, which must be infinite by the
+curvature bound and compact continuation. Finally
+\eqref{eq:curvature} shows that the curvature operator differs by
+\(o(1)\) from \(\operatorname{diag}(-1/2,0,0)\) in the adapted frame
+as \(a\downarrow0\), uniformly in time and in the other parameters
+with \(\eta\le a^2\). This proves the last assertion.
+\end{proof}
+
+\section{Persistence of the two radii and diameter growth}
+\label{sec:pinching}
+
+Let \(k=k(\tau)\) be the hyperbolic metric in the conformal class of
+\(h\). We use closed-surface uniformization in genus two, in the
+smooth family version recalled in \cite[\S2.1, (2.5)]{BR} after
+rescaling area to \(4\pi\). Equivalently the dependence follows by
+linearizing the curvature equation in the conformal factor at
+\(k\), where \(-\Delta_k+2\) is invertible. Write
+\(h=2e^{2\phi}k\). The conformal curvature formula reads
+\begin{equation}\label{eq:phi}
+ \Delta_k\phi=e^{2\phi}-1-e^{2\phi}(R+1).
+\end{equation}
+At the maximum and minimum of \(\phi\), \eqref{eq:pinch} gives
+\(k\le h\le4k\). Define \(\ell_i(\tau),L(\tau)\) as in
+Section~\ref{sec:pants}. They are continuous since each length is
+the infimum of lengths in a fixed free homotopy class and nearby
+metrics are uniformly bilipschitz with factors approaching one.
+We only use their continuity.
+
+\subsection{Energy and variance}
+In what follows \(E,Q,\V\) are those of \eqref{eq:energy-def}
+at time \(\tau\). Write \(A=\Area_h\Sigma\) and
+\(\bar u=A^{-1}\int_\Sigma u\dA_h\). Gauss--Bonnet gives
+\begin{equation}\label{eq:area}
+ \dot A=A_*-A+E+\int_\Sigma T\dA_h,\qquad
+ A_*\le A\le 2A_* .
+\end{equation}
+The lower bound follows from \(A(0)=A_*\) and the equation, the
+upper bound from the curvature estimate. Since \(Z_-=\max(0,-Z)\)
+decays as in \eqref{eq:pinch}, for any \(s>0\),
+\begin{equation}\label{eq:area-loss}
+ \int_0^s\int_\Sigma |Z|\dA_h\,\dd\tau
+ = A_*-A(s)+\int_0^s\int_\Sigma(T+2Z_-)\dA_h\,\dd\tau
+ \le C(a^2+\eta).
+\end{equation}
+
+In dimension two the conformal part of \(\dot h\) makes no
+contribution to \(\dot E\). The term \(2\dd u\otimes\dd u\) contributes
+\(-2D^2+D^2\) to the density variation. Integrating the term from
+\(\dot u\) by parts gives
+\begin{align}
+ \dot E
+ &= -\int_\Sigma\big(2(\Delta_hu)^2+D^2\big)\dA_h
+       +\int_\Sigma T\Delta_h u\dA_h \notag\\
+ &\le -Q+C\eta^4 e^{-\tau}.\label{eq:Edot}
+\end{align}
+For \(T=0\) this is the trace-free identity in \cite[(2.31)]{LS}.
+Indeed \(2|\dd u\otimes\dd u-\tfrac12D h|^2=D^2\), which fixes the
+coefficient of the quartic term.
+In particular, for \(E_\#=Ca^2b+C\eta^4\) with a uniform \(C\),
+\begin{equation}\label{eq:Ebound}
+ E(s)+\int_0^s Q\,\dd\tau \le E_\# .
+\end{equation}
+The derivative of the mean drops out of \(\dot\V\), giving
+\[
+ \dot\V=-2E-\int_\Sigma(u-\bar u)T\dA_h
+             +\int_\Sigma(u-\bar u)^2(-Z+T)\dA_h .
+\]
+Using \(|u|\le2a\), \eqref{eq:small-data}, \eqref{eq:pinch} and
+\eqref{eq:area-loss}, we obtain
+\begin{equation}\label{eq:variance}
+ \V(s)\ge a^2(A_*-Cb)-2\int_0^s E\,\dd\tau
+          -C\big(a\eta^2+a^2(a^2+\eta)\big).
+\end{equation}
+
+\subsection{Closing the estimates}
+Start with \(a\) small enough for Proposition~\ref{prop:global} and
+take \(0<b<a\), \(\eta\le b^2\). By decreasing \(b\) after fixing \(a\)
+we can ensure \(E_\#\le\delta_*a^2\). Consider the initial interval on
+which
+\begin{equation}\label{eq:open}
+ \V\ge\tfrac12 A_*a^2,\qquad L\le L_* .
+\end{equation}
+These hold strictly at zero when \(b\) is small. By
+Proposition~\ref{prop:coercive} and \eqref{eq:Ebound}, on this interval
+\[
+ L(s)\le C a^{-2}E_\#,\qquad
+ \int_0^s E\,\dd\tau\le c_*^{-1}a^{-2} E_\# .
+\]
+Consequently \eqref{eq:variance} gives
+\[
+ \frac{\V(s)}{a^2}\ \ge\
+ A_*-C\big(b+a^{-4}E_\#+\eta^2/a+a^2+\eta\big).
+\]
+All constants in these inequalities are independent of \(a,b,\eta\).
+First fix \(a\) sufficiently small to make the \(Ca^2\) error less
+than \(A_*/8\). Then \(a^{-4}E_\#\) and the other errors except
+\(Ca^2\) tend to zero with \(b\), uniformly for \(\eta\le b^2\).
+Choose \(b\) so the variance ratio is at least \(3A_*/4\) and the
+length bound at most \(L_*/2\). This strictly improves
+\eqref{eq:open}, which therefore holds for all \(\tau\).
+This order of choices permits any fixed Euler number in \eqref{eq:start}.
+
+Now \eqref{eq:Edot} gives
+\(\dot E\le-c_*a^2 E+C\eta^4e^{-\tau}\). Decreasing \(c_*\) to have
+\(c_*a^2<1/2\) and integrating, we conclude
+\begin{equation}\label{eq:exponential}
+ E(\tau)\le C E_\# e^{-c_*a^2\tau},\qquad
+ L(\tau)\le C a^{-2}E_\# e^{-c_*a^2\tau}.
+\end{equation}
+In particular \eqref{eq:area} gives \(A(\tau)\to A_*\).
+
+\subsection{The diameter}
+The equation for \(h\) gives \(|\dot h|_h\le C\). Comparing lengths
+of all representatives of each marked class using
+\(k\le h\le4k\) gives \(\ell_i(\tau)\ge c b e^{-C\tau}\).
+Together with \eqref{eq:exponential} this shows that, for fixed
+\(0<\lambda\le\lambda_*\) and sufficiently large \(\tau\), the radii
+of \eqref{eq:collar} satisfy
+\[
+ c_a\tau\le R_i\le C_{b,\lambda}(1+\tau).
+\]
+Every path from the middle circle of a collar to its exterior must
+first reach one of its ends. Its length in \(h\) up to that point is
+at least \(R_i\), even allowing shortcuts elsewhere in \(\Sigma\).
+Conversely, radial segments and the end circles bound each collar
+diameter by \(C(1+R_i)\), and Lemma~\ref{lem:collar}(ii) bounds the
+diameters of the two remaining regions. Thus
+\(\diam_h\Sigma\asymp\tau\) for the fixed example.
+The projection from \((N,\gh)\) is a Riemannian submersion, so
+horizontal lifting and a last segment in one circle give
+\[
+ \diam_h\Sigma\le\diam_{\gh}N\le\diam_h\Sigma+\pi\sup_\Sigma\sigma.
+\]
+Reversing the rescaling and the pullback proves the diameter
+estimate of \eqref{eq:main} for large \(t\). The constants can be
+adjusted over any compact interval in \(t>1\).
+
+\subsection{Higher genus and the surgery hypotheses}
+Given \(g\ge2\), put \(d=g-1\). There is a connected degree-\(d\)
+cover of \(\Sigma\) trivial over each pair of pants. Take copies
+\(P_\pm^j\) indexed by \(j\in\Z/d\Z\). Glue the first two cuffs
+of \(P_+^j\) to their partners on \(P_-^j\), and the third to its
+partner on \(P_-^{j+1}\), using the original boundary maps.
+The resulting surface has genus \(g\) by Euler characteristic.
+The pullback of a circle bundle of Euler number \(e\) has Euler
+number \(de\). It admits a degree-\(d\) covering along the fibers
+from the bundle of Euler number \(e\) over this new base. Indeed
+quotienting the latter by the subgroup of \(d\)-th roots of unity
+raises the transition functions to their \(d\)-th powers and multiplies
+the Euler number by \(d\). We use the classification by Euler number
+\cite[Corollary~10.2.6 and Proposition~10.3.22]{M}.
+
+Lift the genus-two flow through both covers. This is a Ricci flow,
+with unchanged local curvature estimates. The isotopy to the new
+geodesic representatives of the marked cuffs lifts to the base cover.
+Thus at each time the pants and collars still lift to \(d\) copies.
+The circle lengths are multiplied by \(d\) in the last cover. In particular the same
+lower diameter bound follows by projection, and the upper bound
+by traversing the fixed finite collection of lifted pieces.
+The pullback description is valid in the gauge \eqref{eq:hat} as
+well, by lifting the isotopy from the identity.
+
+Apply \eqref{eq:rescale} and Section~\ref{sec:cutoff}. In this
+example the pointwise inequalities there also follow directly
+from Proposition~\ref{prop:global} with \(X=(\Lambda^2+t)^{-1}\),
+since \(2Xt\le2\) and \(\scal\ge-3X/2\).
+This finishes the construction of the flow and the proof of
+\eqref{eq:main} for Theorem~\ref{thm:main}.
+
+\section{Admissible nonminimal decompositions}\label{sec:models}
+
+The failure of minimality already follows from the diameter lower
+bound. We now verify directly that the examples realize all the
+quantitative requirements of \cite[Theorem~1.4(e)]{BI}. In particular
+the long torus regions can be chosen with the specified isometries.
+We work on the genus-two manifold in the gauge \eqref{eq:hat} and
+then lift and undo the normalizations.
+
+\subsection{Estimates in hyperbolic coordinates}
+For each \(j\), the functions \(\phi,u,z\) have uniformly bounded
+\(k\)-covariant derivatives through order \(j\). To see this, lift
+unit \(k\)-disks to the hyperbolic plane, meaning that we pull
+everything back to ordinary disks about lifts of their centers in
+the universal cover. The curvature equation \eqref{eq:phi}, with
+bounded right hand side and bounded \(\phi\), bounds \(\dd\phi\) on
+smaller disks. More generally the interior bound for the first
+\(m+1\) derivatives uses only the supremum of \(\phi\) and bounds
+through order \(m\) of the right hand side. In a fixed conformal disk
+coordinate this follows by convolving the cutoff Euclidean right
+hand side with \((2\pi)^{-1}\log|x|\), placing at most one derivative
+on this kernel, then using interior derivative bounds for the harmonic
+remainder. The difference of the \(h\) and \(k\) connections is
+linear in \(\dd\phi\) with \(k\)-parallel coefficients. Thus
+\eqref{eq:regular} and induction in \eqref{eq:phi} give the asserted
+bounds independently of the injectivity radius. By interpolation
+as in Proposition~\ref{prop:global}, \(z\to0\) uniformly with all
+its \(k\)-derivatives.
+
+Since \(R+1=Z+D\), we have
+\[
+  \int_\Sigma |R+1|\dA_h\le A-A_*+2\int_\Sigma Z_-\dA_h\longrightarrow0.
+\]
+Multiplying \eqref{eq:phi} by \(\phi\) and integrating gives
+\[
+ \int_\Sigma\big(|\dd\phi|_k^2+\phi(e^{2\phi}-1)\big)\dA_k
+       =\tfrac12\int_\Sigma \phi(R+1)\dA_h\longrightarrow0 .
+\]
+It follows that \(\phi\to0\) in \(L^2(k)\), and
+\(\norm{\dd u}_{L^2(k)}^2=E\to0\) by conformal invariance.
+Fix \(0<\lambda\le\lambda_*\). On each exterior strip
+\begin{equation}\label{eq:strip}
+ R_i\le |r|\le R_i+1
+\end{equation}
+the functions \(\phi\) and the one-forms \(\dd u\) tend uniformly to
+zero with every fixed number of \(k\)-derivatives. Indeed \(w_i\) is
+bounded above and below by positive multiples of \(\lambda\) on the
+strips and a fixed enlargement. After translation in \(r\) the
+coordinate domains are fixed, so the conclusion follows by compactness
+from the derivative bounds and the vanishing integrals.
+
+\subsection{Changing the metric on the collars}
+Let \(E_i\) be the inverse image of \(|r|\le R_i\) and use
+\(|r|<R_i+2\) for the construction. Suppress \(i\) temporarily and
+write \(w=\ell_i\cosh r\). Angular averages in \(\alpha\) are denoted
+by brackets. The orthonormal \(k\)-frame
+\(\partial_r,w^{-1}\partial_\alpha\) is invariant under angular
+translation and has bounded connection coefficients with bounded
+derivatives of every order. Covariant differentiation commutes with
+averaging by these isometries. For \(F=\phi,u\) it follows that
+\begin{equation}\label{eq:angular}
+ |\nabla_k^j(F-\av F)|_k\le C_j w.
+\end{equation}
+Indeed the components of \(\nabla_k^j F\) in this frame vary by at
+most \(C_j w\) over one period, by the bound one order higher.
+On \eqref{eq:strip} the right side of the estimate can be replaced
+by \(o(1)\) as \(\tau\to\infty\) with \(\lambda\) fixed, also for
+\(j=0\), by the preceding estimates on \(\dd u\).
+
+There is a connection term to control even for very short orbits.
+Trivialize the circle bundle on the enlarged collar and change the
+fiber coordinate so that
+\begin{equation}\label{eq:triv}
+ \omega=\dd\theta+A_1(r)\,\dd\alpha+B_1(r,\alpha)\,\dd r,
+ \qquad \av{B_1}=0 .
+\end{equation}
+First absorb into \(\theta\) a periodic primitive of the nonconstant
+part of the \(\dd\alpha\)-coefficient, then a radial primitive of
+the mean \(\dd r\)-coefficient. Take \((r,\alpha)\) positively oriented
+by reversing \(\alpha\) if needed. With
+\(\xi=\rho e^{-\tau/2}\), put \(U_1=\xi B_1\).
+By \(\dd\omega=f\dd A_h\),
+\begin{equation}\label{eq:gauge-est}
+  \partial_\alpha U_1=-w(\psi-\av\psi),\qquad
+  \psi=2e^{2\phi-u}z .
+\end{equation}
+The function \(\psi\) tends to zero uniformly with all \(k\)-derivatives.
+So does \(U_1\). For pure radial derivatives use the zero angular
+mean and bound their oscillation by differentiating
+\eqref{eq:gauge-est} in \(r\), using \(|\partial_r^j w|\le w\).
+For derivatives containing \(w^{-1}\partial_\alpha\), commute this
+operator to the right using
+\(
+ [\partial_r,w^{-1}\partial_\alpha]=-\tanh(r)w^{-1}\partial_\alpha
+\)
+and apply \eqref{eq:gauge-est}. This controls every derivative
+without a bound on \(A_1\) or on the holonomy.
+
+Choose a smooth radial cutoff \(0\le\chi\le1\) equal to one on a neighborhood
+of \(|r|\le R_i\), zero near and beyond \(|r|=R_i+1\), with a fixed
+transition profile. Replace
+\[
+ F\ \longmapsto\ F'=F+\chi(\av F-F)\quad(F=\phi,u),\qquad
+ \omega\ \longmapsto\ \omega'=\omega-\chi B_1\,\dd r.
+\]
+These changes extend smoothly by zero. Put
+\[
+ h'=2e^{2\phi'}k,\qquad \sigma'=\xi e^{u'},\qquad
+ \gh'=h'+(\sigma')^2(\omega')^2 .
+\]
+On each \(E_i\) the coefficients are functions of \(r\) alone.
+Everywhere, translations in the original circle fibers are isometries.
+
+In the norms of Section~\ref{sec:conditions}, for each fixed \(j\) we claim
+\begin{align}
+ \norm{\gh'-\gh}_{C^j(\gh)}
+   &\le C_j\lambda+o(1),\label{eq:metric-global}\\
+ \norm{\gh'-\gh}_{C^j(\gh),\,N\setminus\cup_i\operatorname{Int}E_i}
+   &=o(1).\label{eq:metric-core}
+\end{align}
+The constants \(C_j\) are independent of \(\lambda\), while the
+limits are taken for fixed \(\lambda\).
+In fact the horizontal metric is multiplied by
+\(e^{2(\phi'-\phi)}\), and the unit vertical covector
+\(\sigma\omega\) is replaced by
+\[
+ \sigma'\omega'=e^{u'-u}
+       \big(\sigma\omega-\chi e^u U_1\,\dd r\big).
+\]
+All base errors have the asserted estimates with \(k\)-derivatives
+by \eqref{eq:angular}--\eqref{eq:gauge-est}, since
+\(w\le e^2\lambda\) on the enlarged collar and all derivatives of
+\(\chi,\dd r\) are bounded. The estimates hold with \(h\)-derivatives
+by conformal comparison and the bounds on \(\phi\).
+Formula \eqref{eq:koszul} gives uniformly bounded \(\gh\)-derivatives
+of the vertical covector dual to \(V\). Likewise the \(j\)-th
+\(\gh\)-derivative of a horizontal pullback is bounded by a constant
+times the sum of its base derivatives through order \(j\), by induction
+using \eqref{eq:regular}. This proves both estimates, including in
+directions normalized by the shrinking fiber length.
+
+\subsection{Verification of (e1)--(e9)}
+Lift the two metrics and the regions through the covers above,
+undo the pullback and apply \eqref{eq:rescale}. At final time \(t\),
+\(\tau=\log(1+t/\Lambda^2)\) and the metric scale factor from
+\(\gh\) to \(G(t)\) is \(s_t=t+\Lambda^2\). Denote the modified
+metric in these units by \(G'_t\). For \(t\ge\Lambda^2\) we have
+\(t\le s_t\le2t\). Lifting does not affect the local norms in
+\eqref{eq:metric-global}--\eqref{eq:metric-core}. A constant scaling
+by \(s_t\) of both metrics multiplies the norm of the \(l\)-th
+derivative of their difference, in the scaled metric, by
+\(s_t^{-l/2}\). In particular our estimates give the approximation
+both in physical units and for the metrics multiplied by \(t^{-1}\).
+
+We first give the geometric estimates for fixed small \(\lambda\),
+in the normalized metric before multiplication by \(s_t\).
+\par\smallskip
+\noindent\emph{(e1), (e2), (e6) and (e9).}\enspace
+There are \(3d\) products \(\T^2\times I\), each the circle bundle
+over an annulus, with incompressible tori as proved using
+\eqref{eq:fund}. The complement has \(2d\) closures, each fibered
+over a truncated pair of pants. The number \(p\) of hyperbolic
+components is zero, so (e6) has no instances. In (e9) the complement
+of the interiors of the hyperbolic pieces is all of \(N\), a closed
+manifold.
+\par\smallskip
+\noindent\emph{(e3) and (e4).}\enspace
+The first-exit estimate gives ambient diameter at least \(R_i\) on
+each lifted \(E_i\), tending to infinity. Each complementary piece
+has intrinsic diameter bounded by \(C(\lambda)+2\pi d\sup\sigma\)
+by horizontal lifting in that piece and Lemma~\ref{lem:collar}(ii).
+\par\smallskip
+\noindent\emph{(e5).}\enspace
+The coordinates in \eqref{eq:triv} give the required product action
+by translations of \(\alpha,\theta\) for \(\gh'\). The product
+description lifts to each cover. More explicitly, a connected cover
+of a product \(\T^2\times I\) of finite degree is the product of a
+lattice cover with \(I\), so the lifted translations act in the
+lifted coordinates. For either metric each torus has intrinsic
+diameter at most
+\(C\lambda+C d\rho e^{-\tau/2}\). Lift a path along the base circle
+horizontally in the torus, then correct in the fiber. The second
+fundamental form in \(\gh\) is uniformly bounded. With respect to
+the unit horizontal tangent and \(V\), its entries are bounded by
+the geodesic curvature of the base parallel, \(|z|/2\), and
+\(|\dd u|\), respectively, by \eqref{eq:koszul}. The first is
+bounded by \(|w'/w|\le1\) and the conformal bounds. The same estimate
+up to a constant holds in \(\gh'\) by uniform metric equivalence
+and the \(C^1\) bound on the difference. Indeed the difference of
+connections is bounded and one may take the normal component in
+the quotient by the tangent space.
+\par\smallskip
+\noindent\emph{(e7).}\enspace
+Each complementary piece projects by Riemannian submersion for
+\(\gh'\) to its base with metric \(h'\). The circles are orbits of
+an isometric circle action, of diameter at most
+\(C d\rho e^{-\tau/2}\) in either metric. Their geodesic curvature
+is bounded by \eqref{eq:koszul} and the analogous formula for
+\(u'\). The base curvature is bounded by the conformal formula
+and the uniform derivative bounds on \(\phi'\). The stronger metric
+approximation on these pieces is \eqref{eq:metric-core}.
+\par\smallskip
+\noindent\emph{(e8).}\enspace
+Since \(k\le h'\le4k\), the normalized base area of each piece is
+between \(2\pi-3\lambda\) and \(8\pi\) by Lemma~\ref{lem:collar}(ii).
+After multiplication by \(s_t\), one may take \(a(\mu)=1\) and
+\(A_0=40\pi d\) for \(\lambda\le 1/4\). The genus is topological,
+since the center in \eqref{eq:fund} is exactly the fiber and the
+quotient determines the genus.
+\smallskip
+
+\subsection{One error function for every accuracy}
+The following elementary choice of parameters will also be used
+for the perturbed and graph manifold flows. It allows the diameter
+bound for a fixed precision to remain fixed.
+
+\begin{lemma}[Common error function]\label{lem:diagonal}
+Suppose \(p=0\). For each integer \(j\ge2\), suppose there are
+choices on a tail, at precision \(\mu=1/j\), satisfying all the
+requirements of Section~\ref{sec:conditions} with a common \(A_0\),
+except that the two errors in (e7) are only known to tend to zero
+for this fixed \(j\). These errors are the fiber diameter divided
+by \(\sqrt t\) and the metric error through order \(j\), each
+maximized over the complementary pieces. Then there are admissible
+choices with a single \(\eps(t)\) for all \(\mu>0\).
+\end{lemma}
+
+\begin{proof}
+Choose \(S_n\to\infty\), strictly increasing, so that for \(t\ge S_n\)
+the choices for \(2\le j\le n\) are all available and their two
+errors are less than \(1/(2n)\). Only finitely many tail estimates
+are involved at each step. Set \(T=S_2\) and \(\eps(t)=1/n\) for
+\(S_n\le t<S_{n+1}\). Given \(\mu\), use
+\(j=\max(2,\lceil1/\mu\rceil)\) for \emph{every} \(t\ge S_j\).
+Use \(a(1/j), B(1/j)\) and \(T_0(\mu)=S_j\).
+The required derivative order is at most \(j\), and \(1/j\le\mu\)
+makes both (e3) and (e5) at least as stringent at this choice.
+For \(t\in[S_n,S_{n+1})\) on this tail we have \(n\ge j\), so
+the two errors are smaller than \(\eps(t)\).
+\end{proof}
+
+For the bundle construction, given \(j\ge2\) first take
+\(\lambda_j\le\min(1/4,\lambda_*)\) sufficiently small. In
+\eqref{eq:metric-global} make \(C_j\lambda_j<1/(10j)\), and in
+(e5) make \(\sqrt2 C\lambda_j<1/(2j)\). Next increase the starting
+time so the order-\(j\) error in both scales is \(<1/(4j)\).
+The resulting quadratic form bounds
+\((1-1/(4j))G\le G'\le(1+1/(4j))G\) imply the required
+\((1+1/j)\)-bilipschitz bound. Increase time again so that every
+(e5) diameter is \(<\sqrt t/j\) and every (e3) diameter exceeds
+\(j\sqrt t\). A single finite \(B(1/j)\) strictly larger than all
+the remaining scaled bounds now suffices. By \eqref{eq:metric-core}
+and the fiber estimate the lemma applies, proving the existence
+assertion in Theorem~\ref{thm:main}.
+
+\section{Sharp lower bounds from a metric graph}\label{sec:count}
+
+We count products even when competing choices have different
+fibrations, approximating metrics or twisted regions. Only the
+topological types of the regions and the diameter bounds in
+(e4) and (e5) enter the proof.
+
+\begin{proposition}[Branching and cycles]\label{prop:count}
+Let \(\mathcal G\) be a finite connected graph with unit edges,
+no loops, at least three distinct incident edges at each vertex,
+and possibly multiple edges. Write \(v,e\) for its vertex and edge
+counts. Suppose there are maps
+\[
+ \pi_t:(N,G(t))\longrightarrow\mathcal G,\qquad
+ \sqrt t\,\operatorname{Lip}(\pi_t)\longrightarrow0
+\]
+inducing surjections on fundamental groups. At each vertex suppose
+three distinct initial edge segments of length \(1/4\) are traced
+by the images of three paths with common starting point, allowing
+pauses at the vertex. For any fixed \(\mu>0\) and \(B<\infty\),
+every competing decomposition as above at sufficiently large \(t\)
+satisfies
+\[
+ k_t\ge v,\qquad p_t-k_t+1\ge e-v+1,\qquad p_t\ge e .
+\]
+\end{proposition}
+
+\begin{proof}
+For all sufficiently large \(t\) we have
+\(\max(B,\mu)\sqrt t\,\operatorname{Lip}(\pi_t)<1/8\).
+Thus each competing complementary piece and each individual
+torus orbit of a competing product have image of diameter \(<1/8\).
+For a twisted region the same estimate holds for every orbit
+upstairs composed with the covering projection, since distances
+in the ambient manifold are at most distances in the pullback metric.
+
+\emph{Branching.}
+The closed star of radius \(1/4\) at any vertex meets the image
+of some \(M_{j,t}\). Otherwise the three paths over the star lie
+in a single competing region by connectedness. In the twisted
+case lift them with common initial lift to the product double cover.
+In product coordinates each endpoint has interval coordinate
+different from that of the starting point, since its graph image
+is \(1/4\) away. Two endpoints have interval coordinates on the
+same side of the starting value. The nearer value is attained on
+the other path by continuity. This puts one endpoint on the same
+orbit as a point of a different path. Their graph distance is at
+least \(1/4\), a contradiction. Stars at distinct vertices are at
+distance at least \(1/2\), hence require distinct pieces.
+
+\emph{Cycles.}
+Every image of diameter \(<1/8\) lies in a contractible graph
+ball, since the shortest possible cycle has length two.
+Thus \((\pi_t)_*\) kills the groups of the \(M_{j,t}\) and of
+the products, each of which retracts to an orbit. In the twisted
+case it kills the index-two subgroup from the product cover, hence
+the entire group since a free group is torsion-free.
+
+Take the incidence graph of the competing decomposition with a
+vertex for each \(M_{j,t}\) and an edge for each product, allowing
+loops. Each twisted region adds one leaf and its edge, as it has
+connected boundary. By van Kampen, killing the piece groups leaves
+at most \(p_t-k_t+1\) generators, one for each edge outside a
+spanning tree. Surjectivity onto \(\pi_1\mathcal G\), whose
+abelianization has rank \(e-v+1\), gives the second inequality.
+Combining it with the first gives the third.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+
+Use one fixed small \(\lambda\) in our geometric construction.
+Let \(\mathcal G\) be the connected graph with a vertex for each
+truncated pair of pants and a unit edge for each collar, with the
+path metric. It has \(2g-2\) vertices, \(3g-3\) edges, and first Betti
+number \(g\). Each vertex is incident to three distinct edges and
+there are no loop edges. Collapse the bundles over the truncated
+pants to their vertices and on each lifted collar use the edge
+coordinate \((r+R_i)/(2R_i)\). This gives a continuous surjection
+\[
+ \pi_t:(N,G(t))\longrightarrow\mathcal G,\qquad
+ \operatorname{Lip}(\pi_t)\le \frac{C}{\sqrt t\log t}.
+\]
+Indeed \(|\dd r|_h\le1\) and \(R_i\ge c\log t\) for late time. The
+piecewise length estimate holds globally by testing on paths
+transverse to the finitely many interfaces and taking limits.
+The map is surjective on fundamental groups, since one can traverse
+the collars and join successive endpoints in the connected vertex
+pieces.
+
+For the three paths, start anywhere in the vertex piece, move
+inside it to the three interfaces and follow a radial segment in
+each adjacent collar, lifted horizontally. All the hypotheses of
+Proposition~\ref{prop:count} hold, so \(k_t\ge2g-2\) and
+\(p_t\ge3g-3\). Section~\ref{sec:models} attains both bounds
+simultaneously.
+\end{proof}
+
+\section{Perturbations without circle symmetry}\label{sec:open}
+
+We next strengthen Theorem~\ref{thm:main} by allowing arbitrary
+small perturbations of the initial metric. This will also introduce
+the short-time comparison used later on graph manifolds. We choose
+the initial circles very short even on a trivial bundle. This makes
+the changes of the reference metric at successive restarts summable.
+
+\subsection{A comparison on compact time intervals}
+We transport the evolving metric by diffeomorphisms so that it
+can be compared with a reference solution from an averaged initial
+metric. For the approach to rough initial data by Ricci--DeTurck
+smoothing see Simon \cite{Simon}. Here the data are smooth, but
+the constants must be independent of their higher derivatives and
+of the collapsing lengths. We use the Ricci--DeTurck comparison
+and restart strategy of \cite[\S\S4, 6--7]{L26}. We call a comparison
+interval of fixed short duration in \(\tau=\log(1+t)\) a stage. Norms are as in
+Section~\ref{sec:conditions}. For the next lemma constants are independent
+of injectivity radii.
+
+\begin{lemma}[Comparison without an injectivity radius bound]\label{lem:compare}
+Given \(K\ge1\), take \(0<\theta<1\) sufficiently small depending
+on \(K\). Let \(r_*,q_*\) be smooth metrics on a closed
+three-manifold with
+\[
+ \sup|\Rm_{r_*}|_{r_*}\le K,\qquad
+ \|q_*-r_*\|_{C^0(r_*)}\le\delta .
+\]
+For any integer \(k\ge1\),
+if \(\delta\) is sufficiently small in terms of \(K,\theta,k\),
+both normalized Ricci flows exist on \(0\le s\le\theta\).
+Writing \(r\) for the first and \(q\) for the second in Ricci--DeTurck
+gauge relative to \(r\), initially the identity, one has
+\begin{equation}\label{eq:twoflows}
+ \sup_{0\le s\le\theta}\|q-r\|_{C^0(r)}
+   +\|q(\theta)-r(\theta)\|_{C^k(r(\theta))}
+ \le C(K,\theta,k)\delta .
+\end{equation}
+The comparison respects all common isometries. Moreover, in a
+sequence with \(K,\theta\) fixed, suppose the curvature of \(r_*\)
+has uniformly bounded derivatives of each order and
+\(\|q_*-r_*\|_{C^i(r_*)}\to0\) for each \(i\). Then
+\begin{equation}\label{eq:propagate}
+  \sup_{0\le s\le\theta}\|q-r\|_{C^i(r)}\longrightarrow0
+  \quad\text{for each fixed }i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Normalized flow \(r(s)\) corresponds to ordinary flow \(e^s r(s)\)
+at time \(e^s-1\). The curvature evolution inequality and compact
+continuation give curvature bounded by \(2K+1\) for the normalized
+reference over the stated interval. For the evolution formulas
+see \cite[(6.8), (6.13)--(6.15)]{Mu}, taking the coupled map
+constant into a circle and the coupling constant equal to one.
+Normalization adds only a constant multiple of the squared norm
+to the evolution of each squared curvature derivative norm.
+
+Use ordinary flow time and write \(T=e^\theta-1\le1\). Let \(T_*>0\)
+be the maximal existence time from \(q_*\). Fix any \(0<b\le T\)
+with \(b<T_*\). On \([0,b]\) use harmonic map heat flow from the
+second solution to the first, initially the identity
+\cite[Proposition~A.9]{BK}. Both manifolds are compact. The curvature
+bounds and the required \(C t^{-i/2}\) bounds through order ten on
+curvature and the time derivative of the metric follow from
+smoothness on this compact time interval. Their constant may depend
+on \(b\) and on the second solution. Both Ricci flow errors vanish, so the parameter controlling
+them in that proposition can be any fixed positive number.
+For the application only the time of local existence there depends
+on the curvature bound of the second flow.
+
+The thresholds \(0<\eta_0<\eta_1<\bar\eta_3\) in that proposition can be fixed
+independently of these bounds. Take \(\delta<\eta_0\).
+The comparison by diffeomorphisms is initially guaranteed only up
+to some \(b'\le b\). Denote the ordinary reference metric by \(g\)
+and the transported second metric by \(v=g+m\). Write \(D=\nabla^g\).
+By \cite[(A.7)--(A.10)]{BK},
+\[
+ \partial_t m=v^{pq}(D^2m)_{pq}+\Rm_g*m+Dm*Dm ,
+\]
+where \(*\) denotes contractions allowing factors \(g^{\pm1},v^{\pm1}\).
+Only the reference curvature occurs in this equation. In
+particular the constants in the next estimate do not depend on
+the curvature or derivatives of \(q_*\).
+
+\smallskip
+\noindent\emph{A weighted estimate.}
+We give a compact-manifold proof of the smoothing estimate needed here
+(cf.\ \cite[Lemma~A.2(a)]{BK}), in a form that also controls derivatives
+up to the initial time when appropriate.
+Take \(j=\max(2,k)\) and \(w=t\). By \cite[Theorem~D.1]{KL},
+\[
+ w^{i/2}|D^i\Rm_g|\le C_i\qquad(0\le i\le j).
+\]
+Apply it separately at each order \(i>0\), with initial order zero.
+Use the whole manifold, radius one and \(\alpha\) equal to the curvature
+bound enlarged to be at least one. With the additional initial bounds,
+we may also take \(w=1\) and initial order \(j\).
+
+Use \(g\)-norms throughout. For either weight set
+\[
+ X_i=w^{i/2}|D^im|,\qquad
+ c_i=\frac{1}{4^i i!},\qquad
+ W=\sum_{i=0}^j c_i X_i^2,\qquad
+ P=\sum_{i=0}^j c_i w^i |D^{i+1}m|^2.
+\]
+While \(W\) is smaller than a fixed sufficiently small constant
+we have \(v\le2g\), \(v\ge g/2\), and claim that for \(t>0\)
+\[
+ \big(\partial_t-v^{pq}D^2_{pq}\big)W
+ \ \le\ -P+\tfrac14 P+C_j W+C_j\sqrt W\,P .
+\]
+Indeed the negative squares from the principal operator give at
+most \(-P\). Differentiating the weights costs at most \(P/4\)
+since \(i c_i=c_{i-1}/4\). Commuting \(D^i\) through the two
+spatial derivatives gives terms \(D^a\Rm_g*D^{i-a}m\).
+The time commutator has the same form since \(\partial_t D\) is
+a contraction of \(D\Ric_g\). These, the variation of the norms,
+and the differentiated curvature term all contribute at most
+\(C_j W\). In the last term, the total derivative order is \(i\)
+and every product still contains \(m\) or one of its derivatives.
+Derivatives of \(v^{-1}\) expand in positive derivatives of \(m\)
+with undifferentiated inverse factors.
+
+All other products, from \(Dm*Dm\) and derivatives falling on
+\(v^{pq}\) in the principal term, contain at least two positive
+derivatives of \(m\) of total order \(i+2\), none above \(i+1\).
+After pairing with \(2c_i w^i D^im\), their bounds have the form
+\[
+ C_j w^{-1} X_i X_{a_1}\cdots X_{a_l},
+ \qquad l\ge2,\quad a_\nu\ge1,\quad \sum a_\nu=i+2 .
+\]
+For the two largest among the \(a_\nu\), use
+\(X_{a_\nu}\le C_j\sqrt{wP}\). Every other factor, including \(X_i\),
+is bounded by \(C_j\sqrt W\), since at most one order can be \(j+1\).
+This proves the claim.
+
+\smallskip
+\noindent\emph{Continuation.}
+Absorb the last term by taking the smallness threshold for \(W\)
+sufficiently low. The maximum principle gives
+\(\sup W(t)\le e^{C_j t}\sup W(0)\) up to \(b'\) when the initial
+supremum is small enough, by a first-contact argument. For \(w=t\)
+the initial value is just \(|m(0)|^2\) by smoothness. Hence
+\(\sup|m|\le C_j\delta<\eta_0\) for \(\delta\) sufficiently small
+depending only on \(K,\theta,k\). This strict bound at the terminal
+time is the continuation criterion in \cite[Proposition~A.9]{BK},
+so \(b'=b\). The estimate gives
+\(|D^im|\le C_j\delta\,t^{-i/2}\) for \(1\le i\le j\) on \((0,b]\).
+
+If \(T_*\le T\), the bounds through order two at \(b\) thus stay
+uniform as \(b\uparrow T_*\). By metric equivalence and the formula
+for the difference of connections they bound the curvature of the
+second solution, contradicting compact continuation. Thus \(T_*>T\).
+Taking \(b=T\) and returning to normalized time proves
+\eqref{eq:twoflows}, since the changes of scale are bounded.
+With the additional hypotheses take \(w=1\) and \(j\) any fixed
+order at least two. Now \(\sup W(0)\to0\), giving \eqref{eq:propagate}.
+
+Finally the comparison respects common symmetries by uniqueness.
+The difference of two smooth Ricci--DeTurck solutions with the
+same reference satisfies a linear system with scalar principal
+operator and bounded coefficients on each fixed compact interval,
+by subtraction of the equations \cite[(A.13)--(A.16)]{L26}.
+The maximum principle on its squared norm gives uniqueness,
+absorbing first derivatives by the negative gradient square.
+The diffeomorphisms commute with the symmetries by uniqueness
+for the vector field in \cite[(A.7)--(A.8)]{BK}.
+\end{proof}
+
+\subsection{Restarts for short circle orbits}
+\begin{proof}[Proof of Theorem~\ref{thm:open}]
+Fix the genus and Euler number. Use the pants and initial functions
+from Section~\ref{sec:flows}, pulled up by the degree-\((g-1)\)
+base cover of Section~\ref{sec:pinching}. Thus there are \(2g-2\) pants in two classes, positive
+and negative, and every cuff has a positive pant on one side and a
+negative pant on the other. Use \eqref{eq:start} directly on \(N\), with the
+constant curvature density for its Euler number and the new area
+\(A_*=8\pi(g-1)\). Call this metric \(r_0\). Take \(a\) sufficiently
+small, then \(b\) sufficiently small depending on \(a\), then
+\(0<\rho\le b^6\). We specify the final scaling and the neighborhood
+of \(r_0\) below. Constants can depend on \(g\) and on the Euler
+number.
+
+Let \(P\) be averaging by the fixed circle action on \(N\), with
+probability Haar measure. At successive times \(\tau_j\), starting
+at \(\tau_0=0\) with \(\|q_0-r_0\|_{C^0(r_0)}<\rho\), write
+\(q_j\) for the genuine normalized flow in
+the gauge reached so far. Use Lemma~\ref{lem:compare} with
+\(q_*=q_j\) and with the invariant reference
+\[
+ r_*=\begin{cases}
+  r_0 & j=0,\\
+  Pq_j & j\ge1.
+ \end{cases}
+ \qquad
+ \delta_j=\rho e^{-\tau_j/8}.
+\]
+The stage lasts until \(\tau_{j+1}\). We write \(r\) for the
+resulting piecewise smooth reference, taking its new value at each
+restart. The genuine flow in these gauges is continuous at switches because
+each comparison starts with the identity. Reversing the
+diffeomorphisms recovers the original Ricci flow by uniqueness.
+
+On each stage \(r\) is invariant by uniqueness. Use the variables
+of \eqref{eq:hat}, with the time \(\tau\) measured from zero.
+We have not made the horizontal pullback in Section~\ref{sec:flows},
+so for base tensors the equations of that section have the
+additional Lie derivative by \(\nabla u\). In particular the
+scalar equations have drift \(\nabla u\cdot\nabla\), and the area
+density acquires \((\Delta u)\dd A_h\). When the evolution of a
+natural density is integrated on a closed surface, these terms
+combine into a divergence and give zero. Use \eqref{eq:bootstrap}
+and \(|u|\le2a\) as preliminary bounds on the reference.
+
+Here and in the following argument we use a fixed \(K\) more
+than twice the curvature bound of \eqref{eq:curvature} under these
+preliminary bounds. Take it also larger than twice the initial
+curvature bound for \(r_0\). Choose a stage duration \(\theta\)
+from Lemma~\ref{lem:compare} and take \(\tau_j=j\theta\).
+We require \(\|q_j-r_*\|_{C^0(r_*)}\le\delta_j\) at the start.
+For sufficiently small \(\rho\), \eqref{eq:twoflows} gives
+\begin{equation}\label{eq:open-compare}
+ \sup_{\text{stage}}\|q-r\|_{C^0(r)}
+ +\|q_{j+1}-r^-\|_{C^9(r^-)}\le C\delta_j ,
+ \qquad r^-=r(\tau_{j+1}-).
+\end{equation}
+
+The metric \(r^+=Pq_{j+1}\) differs from \(r^-\) by at most
+\(C\delta_j\) in \(C^9(r^-)\), since \(P\) averages isometries
+of \(r^-\). In particular, both \(r^+,q_{j+1}\) have curvature
+below \(K\), with strict room, whenever the preliminary bounds
+hold through the stage. To gain the factor needed for the next
+zeroth-order comparison, let \(X\) generate the circle of period
+\(2\pi\). By \eqref{eq:koszul},
+\[
+ |X|_{r^-}+|\nabla^{r^-}X|_{r^-}
+   \le C\rho e^{-\tau_{j+1}/2}.
+\]
+Integrating the Lie derivative of \(q_{j+1}-r^-\) along the action
+and averaging gives
+\[
+ \|q_{j+1}-Pq_{j+1}\|_{C^0(r^+)}
+   \le C\rho e^{-\tau_{j+1}/2}\delta_j<\delta_{j+1}.
+\]
+The last inequality holds for small \(\rho\) since every stage has
+duration at most one.
+
+The reference has bounded curvature derivatives through order seven
+throughout these stages. At stage ends use Shi's estimates over
+the fixed time \(\theta\), then \eqref{eq:open-compare} and
+averaging for the new initial metric. The bounds hold for \(r_0\)
+by the construction of the initial data. Shi's estimates with
+initial order seven give the bounds on each whole stage.
+Projection of the curvature blocks as in
+Proposition~\ref{prop:global} gives the corresponding base bounds.
+
+\medskip
+\noindent\emph{Changes of variables at a restart.}
+For use at the switches, we give the exact change formulas. Put
+\(m=r^+-r^-\), using unadorned symbols for the old variables,
+\(V\) for the old unit vertical field, and \(Y^H\) for the old
+horizontal lift. Write
+\[
+ \lambda^2=1+m(V,V),\qquad
+ \beta(Y)=\lambda^{-2}m(V,Y^H),\qquad
+ m_{HH}(Y,Z')=m(Y^H,(Z')^H).
+\]
+The definitions of length and orthogonal projection give
+\[
+ \sigma^+=\lambda\sigma,\qquad
+ \omega^+=\omega+\sigma^{-1}\beta,\qquad
+ h^+=h+m_{HH}-\lambda^2\beta^2,
+\]
+and hence
+\[
+ u^+=u+\log\lambda,\qquad
+ z^+\dd A_{h^+}=
+ \lambda\big(z\dd A_h+\dd\beta-\dd u\wedge\beta\big).
+\]
+The old horizontal components of \(m\) and the contractions
+with \(V\) are \(O(\delta_j)\) through four base derivatives by
+\eqref{eq:koszul} and the derivative bounds. Thus \(h,u\) change
+by \(O(\delta_j)\) through four derivatives and \(z\) through three.
+In particular these estimates are independent of the fiber length.
+They apply also along the straight segment between \(r^-,r^+\).
+
+\medskip
+\noindent\emph{Uniform bounds.}
+The changes of size \(C\delta_j\) are summable with sum \(O(\rho)\).
+In a comparison with damping rate \(c>1/8\), their contribution
+at time \(\tau\) is bounded by
+\[
+ C\sum_{\tau_{j+1}\le\tau}
+   e^{-c(\tau-\tau_{j+1})}\delta_j\le C_c\rho e^{-\tau/8}
+\]
+by the geometric series. In particular \eqref{eq:z}, with the
+additional drift, gives \(|z|\le C\rho e^{-\tau/8}\), since
+the damping is at least \(1/4\) and initially \(|z|\le C\rho\).
+The equation for \(u\) then gives \(|u|\le a+C\rho\).
+Here \(\int_0^s\sup T\,\dd\tau\le C\rho^2\) for every \(s\) reached.
+The interpolation in Proposition~\ref{prop:global}
+applies unchanged,
+with \(C\rho e^{-\tau/8}\) now bounding
+\(|T|+|\dd T|+|\Hess T|\). The same upper and lower comparisons
+in \eqref{eq:scalar}, allowing the jumps, give
+\[
+ -C(a^2+\rho)e^{-\tau/8}\le Z\le C(a^{1/2}+\rho).
+\]
+These estimates, together with the interpolated derivative bounds,
+strictly improve the preliminary bounds. More explicitly, on any
+initial sequence of stages up to a first failure the comparison
+is valid also on a partial last stage. The estimates improve the
+bounds there, and at a switch there is room for all the
+\(O(\delta_j)\) changes. The curvature and closeness checks above
+then give the next stage. This proves immortality. The genuine
+solution has bounded normalized curvature on the first stage by
+smoothness and on the subsequent stages by the initial curvature
+bound \(K\) at each restart and the choice of \(\theta\).
+
+\medskip
+\noindent\emph{Keeping the signs of the pants means.}
+Use \(E,Q,\V,A\) for the reference as in
+Section~\ref{sec:pinching}. Gauss--Bonnet and the scalar bound give
+bounded area. The changes of \(E,\V,A\) at a switch are \(O(\delta_j)\)
+by the change formulas. Thus the area equation in \eqref{eq:area}, \eqref{eq:Edot} and
+the initial data give, for every \(s\ge0\),
+\begin{align*}
+ E(s)+\int_0^s Q\,\dd\tau&\le C(a^2b+\rho),\\
+ A_*-C\rho\le A(s)&\le A_*+C(a^2b+\rho).
+\end{align*}
+For the first estimate the extra source in \(\dot E\) is bounded
+above by \(C\rho^4e^{-\tau/2}\). For the second, integrate the
+area equation with damping one using the energy bound.
+As in \eqref{eq:area-loss}, integration of the area variation and
+the bound for \(Z_-\) give
+\(\int_0^s\int_\Sigma |Z|\dA_h\,\dd\tau\le C(a^2+\rho)\),
+where here \(\Sigma=\Sigma_g\). The variance identity then gives
+\begin{equation}\label{eq:open-loss}
+ \V(s)\ge a^2 A_*-2\int_0^s E\,\dd\tau-C(a^2 b+a^4+\rho).
+\end{equation}
+
+Uniformize \(h\) at each time as before. Write \(L\) for the sum
+of all marked cuff lengths in \(k\), and \(L_h\) for the sum
+of the infima in \(h\) in the same free homotopy classes. Thus
+\(L\le L_h\le2L\). Consider the range
+\begin{equation}\label{eq:open-range}
+ L_h\le L_*,\qquad \V\ge (A_*-1)a^2 ,
+\end{equation}
+decreasing \(L_*\) if needed for Lemma~\ref{lem:collar} on every
+pant. That lemma is local to the individual pants, with the
+ambient surface used only for lifting curves in its proof.
+
+Writing \(m_P,A_P\) for the means and areas in \(h\), we have
+\[
+ 0\le\sum_P A_P\big((a+C\rho)^2-m_P^2\big)
+ \le (a+C\rho)^2 A-\V+C' E\le 2a^2 .
+\]
+The middle inequality follows by summing \eqref{eq:poincare}
+and using \(\V\le\int_\Sigma u^2\dA_h\). The last uses
+\eqref{eq:open-range} and the preceding bounds. Since each summand
+is nonnegative and \(A_P\ge2\pi\), all \(|m_P|\) exceed \(a/2\).
+
+Initially each mean has its prescribed sign because only strips
+of area \(O(b)\) differ from the corresponding constant. We claim
+that these signs persist while
+\eqref{eq:open-range} holds, joining adjacent stages by the
+straight segments above. Indeed the means are continuous on these
+paths of metrics. Uniformization is smooth, and the marked geodesics
+vary continuously, as is also seen by taking constant-speed
+representatives for nearby metrics and passing to a subsequence
+in the geodesic equation. Lengths converge by metric comparison,
+so the limit is the unique geodesic in the marked class.
+One may orient each cuff and mark its two sides using the surface
+orientation. This distinguishes the two vertices even for the
+three parallel edges in genus two. The labeled pants thus vary
+continuously. The curvature bounds with strict room imply
+\(k\le h\le4k\) at every point of an interpolating segment for
+its own conformal representative. The integral estimates remain
+valid there with \(O(\rho)\) additional error. Also \(L_h\) varies
+by at most a factor \(1+C\delta_j\) along each segment.
+
+The adjacent means at every cuff thus differ by at least \(a\).
+We have \(E/a^2\le C(b+\rho/a^2)<\delta_*\) and
+\(|u|\le a+C\rho<2a\). The estimates \eqref{eq:coercive} and
+\(L_h\le2L\) give \(a^2 L_h\le CE\) and \(a^2 E\le CQ\).
+Integrating only over the actual time intervals, and using
+\eqref{eq:open-loss} also at intermediate points of a switch, gives
+\[
+  L_h(s)+\int_0^s E\,\dd\tau\le C(b+\rho/a^2),\qquad
+  \V(s)/a^2\ge A_*-C(a^2+b/a^2+\rho/a^4).
+\]
+These strictly improve \eqref{eq:open-range} in the stated order
+of choices, including along the interpolating segments. Hence the
+range persists. Choose \(0<\kappa<c_*a^2\) with \(\kappa<1/8\).
+The integrating factor \(e^{\kappa\tau}\) gives
+\[
+ e^{\kappa s} E(s)\le E(0)
+ + C\rho^4\int_0^s e^{(\kappa-1/2)\tau}\,\dd\tau
+ + C\sum_{\tau_{j+1}\le s}e^{\kappa\tau_{j+1}}\delta_j .
+\]
+Both errors are bounded independently of \(s\). Hence
+\(E(s)+a^2 L_h(s)=O(e^{-\kappa s})\).
+As \(|\dot h|_h\le C\) on the stages and the metric jumps are
+summable, each cuff length also has an exponential lower bound.
+The diameter argument in Section~\ref{sec:pinching} applies to
+the fixed finite collection of pants and collars, with the bounds
+transferring to \(q\) by \eqref{eq:open-compare}.
+
+\medskip
+\noindent\emph{Approximation and the initial neighborhood.}
+For the fixed flow, \eqref{eq:twoflows} applies at every fixed
+derivative order on all sufficiently late stages, since
+\(\delta_j\to0\). As \(P\) averages isometries of \(r^-\), the
+metric changes at restarts tend to zero at each such order in
+\(r^-\), and so do the initial differences \(q_j-Pq_j\) in \(Pq_j\).
+Here the change of connection uses only the same metric derivatives.
+Shi's endpoint bounds therefore give uniform curvature derivative
+bounds for the reference initial metrics at every fixed order.
+The finitely many early stages cause no difficulty by smoothness.
+Thus \eqref{eq:propagate} gives \(\|q-r\|_{C^i(r)}\to0\) at
+each order throughout the stages.
+
+The construction in Section~\ref{sec:models} applies to \(r\).
+Indeed \(A\to A_*\) by the area equation with exponentially
+decaying sources and jumps, \(E\to0\), \(Z_-\to0\), and the
+reference has all the required derivative bounds by Shi and
+\eqref{eq:curvature}. Thus the estimates used on exterior strips
+and the connection estimate \eqref{eq:gauge-est} hold on every
+collar. The same adjusted metrics satisfy
+\eqref{eq:metric-global}--\eqref{eq:metric-core} with \(q\) in place
+of \(\gh\), by the convergence just proved and comparison of
+connections. The diameter and second form estimates for \(q\) follow
+by the same comparison. There are \(2g-2\) vertex pieces and \(3g-3\) collars on the
+marked base. The area bounds of Section~\ref{sec:models} hold on
+each pair of pants separately, and the same \(A_0=40\pi(g-1)\)
+works. Lemma~\ref{lem:diagonal} yields a single error function.
+The Lipschitz estimate of Section~\ref{sec:count} changes by at
+most a bounded factor under the metric comparison, so
+Proposition~\ref{prop:count} gives both sharp lower bounds.
+All choices are transported back by the time-slice diffeomorphisms.
+
+Finally take \(G_\circ=\Lambda^2 r_0\) with \(\Lambda\) large
+enough for strict initial normalization. Use \(\gamma=\rho\),
+since the \(C^0\) norm of the metric difference is unchanged upon
+scaling both metrics. Apply the argument to \(q_0=\Lambda^{-2}G_0\)
+and return to the prescribed scale by \eqref{eq:rescale}. For
+normalized \(G_0\), Section~\ref{sec:cutoff} verifies precise cutoff. Strict normalization persists in a
+\(C^2\)-neighborhood by compactness and comparison with slightly
+smaller balls of \(G_\circ\). For instance, multiplying
+\(G_\circ\) by \(1+\epsilon f\), where \(f\) is any smooth function
+nonconstant on a circle orbit and \(\epsilon\ne0\) sufficiently
+small, breaks invariance under the given action.
+\end{proof}
+
+\section{A graph manifold with two Seifert pieces}
+\label{sec:graph-example}
+
+We next construct a flow on a manifold with two topologically
+necessary cuts. Four additional long regions will form inside the
+two Seifert blocks. The gluing interchanges the two directions at
+each gluing torus, so the invariant equations on a single circle
+bundle no longer suffice.
+For related expectations about flow on two glued blocks see
+\cite[Remark~2.5]{L10}.
+
+We first treat \(d=r=1\) and later take finite covers. The short-time
+comparisons in Section~\ref{sec:stages} allow us to work with
+averaged metrics, with summable errors, as long as certain curvature
+and length bounds hold. The key to proving these bounds is the use
+of the logarithm of the ratio of the two circle lengths as a spatial
+coordinate near each gluing torus. It gives a scalar diffusion equation
+for the logarithm of the fiber length. Far enough into each side we
+can then use the energy argument of Section~\ref{sec:pinching}.
+
+\subsection{The topology}
+Let \(F\) be a compact connected oriented genus-one surface with two boundary
+circles. Glue two copies of \(F\times(\R/\Z)\) along corresponding
+boundary tori by interchanging boundary and fiber coordinates.
+Choose identical orientations on the copies and corresponding
+coordinates so the maps reverse boundary orientation. We call the
+copies the \emph{sides} and the two gluing tori the \emph{seams}.
+
+The manifold is aspherical and the seams are incompressible.
+For example, give the two open bases identical hyperbolic metrics
+with cusps, and each circle fiber the same small constant length.
+In an arclength coordinate increasing toward the compact core,
+flatten the warping function on every cusp to this constant before
+truncating. More precisely one may use the constant times
+\(\exp(p(x))\), with \(p\) smooth convex, zero on \(x\le0\),
+and of slope one on \(x\ge1\), translating the cusp coordinate to
+match. The gluing then gives a nonpositively curved metric with
+totally geodesic flat seams. Cartan--Hadamard gives both assertions,
+since the universal cover of a totally geodesic seam lifts
+isometrically as a plane. Irreducibility follows as before.
+
+We verify minimality in the sense of \cite[Definition~2.7]{BC}
+directly. This is also the nonmatching-fiber criterion of
+\cite[Proposition~11.5.6]{M} in the present case. The argument works
+without change for the covers below.
+
+\begin{lemma}[Independence of the fiber slopes]\label{lem:minimal}
+Let blocks \(F_i\times S^1\), with \(F_i\) compact connected oriented
+surfaces of negative Euler characteristic and nonempty boundary,
+be glued along pairs of boundary tori to give a closed connected
+orientable manifold.
+If the two fiber classes at every gluing torus are linearly independent,
+the system of gluing tori is minimal.
+\end{lemma}
+
+\begin{proof}
+Each boundary torus injects on fundamental groups into its block.
+By the normal form theorems for amalgamated products and HNN
+extensions, the groups of the blocks and the tori inject into the
+group of any union obtained by these gluings. Equivalently, for
+a null-homotopy of a loop in a block, push the loop into its interior
+and make a filling disk transverse to the tori. An innermost
+preimage circle bounds a disk mapping into a single cut-open block.
+Its boundary is null-homotopic on the torus by boundary injectivity.
+Replace the disk by a disk in the torus and push it slightly onto
+the other side, removing that circle. Repetition proves the
+injection. The universal cover is a tree of universal covers of the blocks
+glued along planes. Indeed the lifted blocks and tori are simply
+connected by the injections, and the incidence graph is a tree
+since any graph cycle could be traced by a loop upstairs. The
+lifted blocks are contractible, so each finite subtree gives a contractible
+union by induction, and compact images meet only finitely many
+blocks by local finiteness of the lifted tori. This proves asphericity. Irreducibility follows
+from \cite[Proposition~2.3]{BC}.
+
+Suppose a smaller system works and let \(U\) be a cut-open component
+containing an omitted torus. Its interior cannot be hyperbolic.
+A nontrivial block fiber has nonabelian centralizer, whereas a
+nontrivial element of a torsion-free orientable hyperbolic
+three-manifold group has abelian centralizer. Indeed a commuting
+element preserves the two endpoints of a loxodromic axis individually,
+or acts by translation on a horosphere in the parabolic case.
+
+If \(U\) is Seifert, let \(D=U\) when it is closed, and otherwise
+double it by the identity on the boundary. The fibration extends
+to the cut-open ends and doubles to a Seifert fibration, and folding
+gives a retraction onto \(U\). The group of \(D\) contains a
+nonabelian free group. By \cite[Proposition~10.3.26]{M}, a
+finite-index subgroup \(\Gamma\) is therefore the group of an
+oriented circle bundle over a closed orientable surface of genus
+at least two. Its projection to the surface group has cyclic kernel.
+For each incident block group \(B\), based at the omitted torus,
+the projection of \(B\cap\Gamma\) is nonabelian. Otherwise
+\(B\cap\Gamma\) would be solvable, whereas it contains a nonabelian
+free group. The centralizer of this projection is trivial by the
+axis argument on the hyperbolic plane. Thus a positive power of
+the corresponding block fiber lies in the cyclic kernel. The two
+powers generate a rank-two subgroup by torus injectivity, which is
+impossible.
+\end{proof}
+
+For the two sides here, each fiber becomes the boundary direction
+on its neighbor. The lemma applies, and the embedded block group
+also excludes the virtually solvable alternatives in (b)--(d).
+We are thus in case~(e) with \(p=0\).
+
+\subsection{Initial metric}\label{sec:gdata}
+For a sufficiently large integer \(n\) choose
+\begin{equation}\label{eq:param}
+ a=n^{-1},\quad b=n^{-10},\quad W=n,\quad Z_0=e^n,\quad
+ \rho=e^{-4Z_0}.
+\end{equation}
+Use normalized time \(\tau=\log(1+t)\) and equation
+\(\partial_\tau g=-2\Ric_g-g\) until undoing the normalization
+at the end. Two functions used in the proof are
+\[
+ Z(\tau)=Z_0+\tau/4,\qquad \nu(\tau)=e^{-2Z_0-\tau/8}.
+\]
+In the rest of the paper \(Z\) has this meaning.
+
+On each side start with two hyperbolic pants, each with one cusp
+and two cuffs of length \(b\). Glue them along both pairs of cuffs
+with zero twist, matching the endpoints of their common perpendicular.
+Call these two circles on each side the \emph{internal cuffs}.
+For an explicit construction in the upper half-plane, take the
+region between the vertical lines of abscissas \(-1,1\), exterior
+to the three semicircles with centers \(-1,0,1\) and respective radii
+\(c,\sqrt{1-c^2},c\), where \(c=\tanh(b/2)\).
+Each outer semicircle meets the middle one orthogonally.
+On each outer semicircle the arc
+between the corresponding vertical line and the middle semicircle
+has length \(\operatorname{arctanh}(c)=b/2\), by integrating
+\(\dd\vartheta/\sin\vartheta\) in polar angle.
+Double along the vertical sides and the middle arc. Above height one
+there is an embedded cusp with horocircles of length \(4/y\)
+at height \(y\). The two cuffs have disjoint normal strips of width
+one for small \(b\). Indeed their heights are at most \(c\), so a
+path of length two from either stays at height at most \(e^2c\)
+and has horizontal displacement at most \(2e^2c\). Thus the normal
+rectangles in the polygon, bounded laterally by the adjacent
+perpendiculars, reach no opposite side and do not overlap.
+
+As in Section~\ref{sec:flows} multiply the hyperbolic metric by two,
+and on each side take the circle of length \(\rho e^{u_0}\), where
+\(u_0=\pm a\) on the respective pants, interpolated at the internal
+cuffs by the same width-one profile in the original hyperbolic
+coordinate. Circle coordinates in this construction have period one.
+For each pair of corresponding cusps insert the joining region
+\([-2Z_0,2Z_0]\times(\R/\Z)^2\) with coordinates \(y,\alpha,\beta\)
+and metric
+\begin{equation}\label{eq:neck-start}
+ 2\dd y^2+e^{2U}\dd\alpha^2+e^{2V}\dd\beta^2,\quad
+ U=V+y,\quad V=\log\rho\pm a+\tfrac12\int_y^\infty(1-\mathfrak m(r))\,\dd r .
+\end{equation}
+Here \(\mathfrak m\) is a fixed smooth odd nondecreasing function equal to
+one for \(r\ge2\). The sign is that of the common cusp label.
+At the positive end \(\beta\) is the fiber coordinate. The metric
+agrees to all orders with the product over the cusp truncated at
+circumference \(e^{-2Z_0\pm a}\), since the log slope in arclength
+is \(1/\sqrt2\). At the negative end the two directions interchange
+since \(V(-y)=U(y)\). All curvature derivatives are bounded uniformly
+in \(n\), by the warped product formulas and the bounds on the
+positive-order derivatives of \(U,V\).
+
+There is an isometry exchanging the sides, given on the joining
+regions by \((y,\alpha,\beta)\mapsto(-y,\beta,\alpha)\).
+There are also independent sign reversals of \(\alpha,\beta\).
+Each acts by fiber reversal on one side and by reflection in the
+doubled polygon edges on the other. Reflection preserves each pair
+of pants and the signed normal coordinate at each internal cuff,
+so it preserves \(u_0\). The matching of endpoints makes
+these reflections well defined. Take the cusp origins at reflection
+points. Consequently, in the presence of these discrete symmetries,
+averaging over the fiber circle on a side gives a warped product,
+and averaging over both circles in a joining region gives a diagonal
+metric. Indeed after averaging in \(\beta\) the coefficients are
+independent of \(\beta\), so reversal of \(\beta\) kills every
+mixed term containing \(\dd\beta\). On a torus average the two
+reversals kill all three mixed terms. The side exchange conjugates
+one fiber average to the other and preserves the cutoff in the
+absolute log ratio of lengths. Thus the discrete symmetries pass
+through both the comparisons and the subsequent averages.
+
+\section{Recovering local symmetries on short time intervals}\label{sec:stages}
+
+We adapt the comparison in Section~\ref{sec:open} to local groups
+of different dimensions whose regions of action change.
+Each average will be used only where the reference metric at the
+beginning of the interval has the exact symmetry.
+
+The difficulty is that a local isometry of the initial metric need
+not persist under the flow. We use it only to commute spatial
+derivatives with averaging on a fixed interval. To start the next
+interval we need a curvature bound at the same derivative order.
+We lower all indices before averaging so that the second derivatives
+of the metric cancel in the commutator with curvature.
+
+In this section \(h_*\) denotes a metric on a closed three-manifold,
+\(D=\nabla^{h_*}\), and \(C^i\) without a metric means \(C^i(h_*)\).
+Put
+\[
+ \mathcal{K}_i(h)=\sum_{a=0}^i\sup|\nabla_h^a\Rm_h|_h .
+\]
+Here the suprema are over the domain of the metric, restricted
+to the region of averaging when the metric is a local average.
+Curvature tensors to be averaged have four lower indices.
+Averages are taken with Haar probability measure, acting by pullback.
+The action can be restricted to a compact region with boundary.
+Estimates up to its boundary follow from the interior by continuity.
+
+\begin{lemma}[Local averaging at a restart]\label{lem:shortstage}
+Fix \(K\ge1\) and take \(0<\theta<1\) sufficiently small in terms
+of \(K\). Suppose \(k\ge7\) is an integer,
+\[
+ \mathcal{K}_0(h_*),\mathcal{K}_0(q_*)\le K,\qquad
+ \mathcal{K}_{k-1}(h_*)\le L_*,\qquad L=1+\mathcal{K}_{k}(h_*).
+\]
+Let \(0<d<1\) and \(\|q_*-h_*\|_{C^0}\le d^{2/3}\).
+Let \(P\) denote averaging on a region with an \(h_*\)-isometric
+action of \((\R/\Z)^m\), \(m=1,2\). Suppose each of the \(m\)
+coordinate generators \(X\) satisfies
+\begin{equation}\label{eq:action-size}
+ |X|_{h_*}+|DX|_{h_*}\le C_0d .
+\end{equation}
+For sufficiently small \(d\), the normalized Ricci flows from \(h_*,q_*\)
+exist on \([0,\theta]\) and admit the following comparison. Write \(r\)
+for the first flow and \(q\) for the second in Ricci--DeTurck gauge
+relative to \(r\), starting with the identity. Then
+\[
+ \sup_{[0,\theta]}\|q-r\|_{C^0}\le C d^{2/3},\qquad
+ \|q(\theta)-r(\theta)\|_{C^{k+1}(r(\theta))}\le C d^{2/3}.
+\]
+For \(v=r(s)\) at any \(s\in[0,\theta]\), and for \(v=q(\theta)\),
+one has uniform equivalence to \(h_*\) and
+\begin{align}
+ \|v\|_{C^k}&\le C,\qquad \|v\|_{C^{k+1}}\le C L ,
+                  \label{eq:stage-metric}\\
+ \|Pv-v\|_{C^{k-1}}&\le C d,\qquad
+ \|Pv-v\|_{C^k}\le C d L,\qquad
+ \|Pv-v\|_{C^{k+1}}\le C \sqrt d\, L . \label{eq:shortaverage}
+\end{align}
+Moreover,
+\begin{equation}\label{eq:resetcurv}
+ \mathcal{K}_k(Pq(\theta))\le C_*+C\sqrt d\,L .
+\end{equation}
+Here \(C_*\) depends only on \(K,\theta,k\). The other constants
+and the smallness threshold for \(d\) may also depend on \(L_*,C_0\),
+independently of \(L\).
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:compare} with \(\delta=d^{2/3}\) and
+derivative order \(k+1\). This gives the comparison and terminal
+estimates since \(r\) and \(h_*\) are uniformly equivalent by the
+curvature bound for the reference.
+
+\medskip
+\noindent\emph{Bounds in the initial metric.}
+For \(R_i=|\nabla_r^i\Rm_r|_r\), Shi's estimates with initial order
+\(k-1\) give uniform bounds through that order, including time zero.
+We need the following linear dependence on \(L\).
+\begin{equation}\label{eq:linear}
+ R_{k+i}\le C L s^{-i/2}\qquad(0<s\le\theta,\quad i=0,1,2).
+\end{equation}
+Indeed \cite[(6.13)--(6.15)]{Mu}, with the constant map as in
+Lemma~\ref{lem:compare}, gives for \(k\le j\le k+2\) the estimate
+\[
+ (\partial_s-\Delta_r) R_j^2\le
+ -2R_{j+1}^2+C\Big(1+\sum_{a=k}^j R_a^2\Big),
+\]
+since at most one curvature factor in a quadratic product with
+orders summing to \(j\) has order at least \(k\). Apply the maximum principle to
+\(R_k^2+c_1sR_{k+1}^2+c_2s^2R_{k+2}^2\), taking
+\(0<c_2\ll c_1\ll1\) so the derivatives of the weights are absorbed.
+
+The curvature bound gives uniform equivalence of \(r,h_*\).
+Using \(\nabla^r-D=r^{-1}*Dr\), expand \(D^i\Ric_r\) into
+contractions of the form
+\begin{equation}\label{eq:conversion}
+ (\nabla_r^a\Ric_r)*D^{b_1}r*\cdots*D^{b_l}r,
+ \qquad b_j\ge1,\qquad a+\sum b_j=i,
+\end{equation}
+with additional factors \(r^{\pm1}\) allowed. The symbol \(*\)
+denotes contraction with universal coefficients.
+For \(i\ge1\), the highest derivative \(D^i r\) occurs linearly
+with bounded coefficient. Successive applications of Gronwall's
+inequality to \(D^i\partial_s r=-D^i r-2D^i\Ric_r\) give uniform
+bounds through \(i=k\), using \(R_k\le C s^{-1/2}\) from Shi with
+initial order \(k-1\). At \(i=k+1\) the integrable bound
+\(C L s^{-1/2}\) in \eqref{eq:linear} proves \eqref{eq:stage-metric}.
+Converting derivatives of \(q(\theta)-r(\theta)\) uses the same
+expansion. It gives \eqref{eq:stage-metric} for \(q(\theta)\) and
+\begin{equation}\label{eq:stage-end}
+ \|q(\theta)-r(\theta)\|_{C^{k+1}}\le C d^{2/3}L .
+\end{equation}
+
+\medskip
+\noindent\emph{Variation along an orbit.}
+Every group element \(a\) is reached by flowing for time at most
+one along each coordinate generator in turn. For a tensor \(Y\),
+integration of the Lie derivative using \eqref{eq:action-size} gives
+\begin{equation}\label{eq:Lie}
+ \|a^*Y-Y\|_{C^0}\le C\min\big(\|Y\|_{C^0},d\|Y\|_{C^1}\big)
+\end{equation}
+on the region of the action. The first two estimates in
+\eqref{eq:shortaverage} follow from \eqref{eq:stage-metric},
+since \(D\) commutes with the pullbacks. To get the last one,
+put \(J(s)=\sup_a\|a^*r-r\|_{C^{k+1}}\). We claim
+\[
+ J(s)\le C\int_0^s\!\left(J(v)+L
+          \min(v^{-1/2},d v^{-1})\right)\,\dd v .
+\]
+In fact \(J(0)=0\). Apply \(a^*-\id\) to the differentiated flow
+equation, using \eqref{eq:conversion}. For the intrinsic Ricci
+derivatives through order \(k+1\), \eqref{eq:Lie} and
+\eqref{eq:linear} give variation at most
+\(C L\min(s^{-1/2},d s^{-1})\). In this estimate one uses
+\(D-\nabla^r\) bounded. When a factor has order \(k\) or \(k+1\),
+all the other factors have order at most one, so their variations
+are \(O(d)\) and cost at most \(C d L s^{-1/2}\) in the product.
+A change of \(D^{k+1}r\) itself costs \(C J(s)\).
+If every order is at most \(k-1\), all factors are bounded and
+\eqref{eq:Lie} gives at most \(C d L\) per change. This proves the
+claim. Splitting the integral at \(d^2\) and applying Gronwall gives
+\(J(s)\le C L d(1+|\log d|)\le C L\sqrt d\).
+Average and use \eqref{eq:stage-end} for the second flow.
+
+\medskip
+\noindent\emph{Curvature of the average.}
+Set \(v=q(\theta)\), \(w=Pv\). By Shi on the genuine flow from
+\(q_*\), \(\mathcal{K}_k(v)\le C_*(K,\theta,k)\).
+Relative to \(D\), the formula for the all-lower-index tensor
+\(\Rm_v\) is a sum of terms linear in \(D^2v\) and
+\(\Rm_{h_*}*v\), with coefficients independent of \(v\), and
+quadratic terms \(v^{-1}*Dv*Dv\). This follows by inserting
+\(\nabla^v-D=v^{-1}*Dv\) into the curvature difference and lowering
+the upper index with \(v\). More explicitly, writing
+\(C_{ijb}(v)=(D_i v_{jb}+D_j v_{ib}-D_b v_{ij})/2\), the term
+containing two derivatives is
+\(
+ D_i C_{jka}(v)-D_j C_{ika}(v)
+\)
+in \(v(\mathcal R^v(\partial_i,\partial_j)\partial_k,\partial_a)\).
+The terms with \(D v^{-1}\) are quadratic in first derivatives
+after contraction. Since \(D\) and the background curvature are
+invariant, the linear terms cancel exactly in \(\Rm_w-P\Rm_v\).
+Hence
+\begin{equation}\label{eq:cancel}
+ \|\Rm_w-P\Rm_v\|_{C^k}\le C\sqrt d\,L .
+\end{equation}
+Indeed compare the quadratic terms in \(w\) and in each \(a^*v\).
+At most one derivative of order \(k+1\) occurs. Its change is
+\(O(\sqrt d\,L)\) by the preceding estimates, and it multiplies
+bounded factors. If unchanged, it is \(O(L)\) and changes in its
+other factors are \(O(d)\). All remaining terms use bounded
+derivatives through order \(k\) with differences \(O(d L)\).
+
+Converting \eqref{eq:cancel} to \(w\)-derivatives uses only the
+bounded derivatives of \(w\) through order \(k\).
+The connection \(\nabla^w\) commutes with the average, since
+\(w\) is invariant on the region. In particular,
+\[
+ (\nabla^w)^i\Rm_w=P\big((\nabla^v)^i\Rm_v\big)
+     +P\big(((\nabla^w)^i-(\nabla^v)^i)\Rm_v\big)
+     +(\nabla^w)^i(\Rm_w-P\Rm_v).
+\] In
+\((\nabla^w)^i\Rm_v\), \(i\le k\), replacing \(\nabla^w\) by
+\(\nabla^v\) costs \(O(d L)\) by \eqref{eq:shortaverage}
+through order \(k\), the uniform bounds through that order and
+the intrinsic curvature estimates for \(v\). The zeroth-order
+metric change is \(O(d)\). Thus each averaged tensor is bounded in
+the \(w\) norm by the corresponding intrinsic supremum for \(v\)
+plus \(O(d L)\). This proves \eqref{eq:resetcurv}.
+\end{proof}
+
+\subsection{Combining two averages}\label{sec:combine}
+At a restart the metric must be smooth across the change of
+averaging group. We give the estimate including the two additional
+derivatives of the cutoff that enter curvature. Denote the two averaging operators by \(A,B\).
+Suppose on an overlap that \(A\) averages in a fiber circle and
+\(B\) averages over a product two-torus containing that circle.
+Let \(v=q(\theta)\) and assume
+\[
+ Bv=l(y)^2\dd y^2+e^{2U(y)}\dd\alpha^2+e^{2V(y)}\dd\beta^2,\qquad
+ \partial_x=l^{-1}\partial_y,\qquad z=U-V ,
+\]
+with \(\alpha,\beta\) of period one, and
+\(|U_x|+|V_x|\le C_1\). The arclength variable \(x\) is defined
+separately at each time. Use a smooth cutoff \(\chi=\chi(z)\)
+between zero and one with fixed derivative bounds, allowing
+translations in \(z\). Replace the two averages by
+\begin{equation}\label{eq:splice}
+ w=(1-\chi)Av+\chi Bv
+\end{equation}
+on the overlap, using the respective averages elsewhere. We require
+the cutoff to be constant near the ends of the overlap.
+Then
+\begin{equation}\label{eq:splice-est}
+ \|w-v\|_{C^{k-1}}\le C d,\quad
+ \|w-v\|_{C^{k+1}}\le C\sqrt d\,L,\quad
+ \mathcal{K}_k(w)\le C_*+ C\sqrt d\, L .
+\end{equation}
+The dependence of constants is as in Lemma~\ref{lem:shortstage},
+with \(C\) allowed to depend also on \(C_1\) and the cutoff.
+In particular the leading constant \(C_*\) remains independent
+of the initial derivative bounds.
+
+Here are details on the highest derivatives. In the normalized
+coordinate frame of \(Bv\), parallel in \(x\), the sectional
+curvatures of the three coordinate planes are
+\begin{equation}\label{eq:torus-curv}
+ -U_{xx}-U_x^2,\qquad -V_{xx}-V_x^2,\qquad -U_x V_x.
+\end{equation}
+These follow by differentiating the unit angular fields, whose only
+nonzero connection coefficients are given up to signs by
+\(U_x,V_x\). The curvature operator is diagonal.
+Thus derivatives of \(U,V\) of positive orders through \(i+2\)
+are controlled by the slopes and curvature derivatives through
+order \(i\). At the highest order the dependence on the highest
+curvature derivative is linear. By the proof of \eqref{eq:cancel}
+through order \(k-1\), \(\mathcal{K}_{k-1}(Bv)\le C\) even if \(L\)
+is large, using just the bounded \(C^k\) norms of \(v,Bv\) in that
+proof. Hence \(\|\chi\|_{C^{k+1}}\le C\) and
+\(\|\chi\|_{C^{k+2}}\le C L\), by \eqref{eq:resetcurv}.
+Changing the connection back to \(D\) in order \(k+2\) on a scalar
+uses metric derivatives through order \(k+1\), with the top one
+linear, as required by \eqref{eq:stage-metric}.
+
+The first two estimates in \eqref{eq:splice-est} now follow by the
+product rule. In
+\[
+ \Rm_w-(1-\chi)\Rm_{Av}-\chi\Rm_{Bv}
+\]
+the linear second-derivative terms leave only products containing
+at least one derivative on \(\chi\), with at most \(k+1\) derivatives
+on \(Bv-Av\) after applying \(D^k\). An order-\((k+2)\) derivative of
+\(\chi\) multiplies an \(O(d)\) difference. The nonlinear terms are
+estimated exactly as in \eqref{eq:cancel}. This proves an error
+\(O(\sqrt d\,L)\) in \(C^k\). When differentiating the combination of
+curvatures itself, every derivative on \(\chi\) leaves a difference
+of curvatures through order at most \(k-1\), bounded by
+\(C\sqrt d\,L\) from the metric differences through order \(k+1\).
+The change to \(w\)-derivatives likewise uses metric differences
+only through order \(k\) and bounded lower curvature derivatives.
+The convex coefficients and \eqref{eq:resetcurv} give the last
+estimate in \eqref{eq:splice-est}. More precisely, at order \(i\)
+the leading bound on every region is the \emph{same}
+\(\sup_N|\nabla_v^i\Rm_v|_v\), up to the indicated error. Taking
+suprema and summing thus introduces no factor depending on the
+number of regions or on \(L_*\).
+
+\section{Controlling the transition between fiber directions}\label{sec:iteration}
+
+We prove the following estimates before using the energy on either
+side. All metric comparisons in this section are in logarithmic
+time and normalized scale.
+
+\begin{proposition}\label{prop:graph-control}
+For \(n\) sufficiently large in \eqref{eq:param}, the normalized
+flow from the metric of Section~\ref{sec:gdata} is immortal with uniformly bounded curvature. After pullback
+by diffeomorphisms, its metric \(q\) admits piecewise smooth
+comparison metrics \(H\) on the manifold and \(H_T\) on the central
+torus regions specified below. On each side \(H\) is a warped
+circle product. It agrees with the diagonal metric \(H_T\) near
+the seam and near the moving cuts \(z=Z-W\). The errors in the
+evolution equations satisfy \eqref{eq:comparison-evolution} and
+the jumps are \(O(\delta_j)\) through order five. The estimates
+\eqref{eq:tiny-fiber}, \eqref{eq:slopes} and
+\eqref{eq:graph-approx} hold.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:graph-control}]
+We first describe the construction on one time interval and the
+conditions for repeating it. We then verify those conditions by
+a maximum principle argument. Finally we raise the derivative
+order for the fixed flow.
+
+\subsection{Choice of the regions}
+On each stage \(\tau_j\le\tau\le\tau_{j+1}\), where
+\(\tau_j=j\theta\), the genuine normalized flow will be represented
+by the DeTurck metric \(q\) of Lemma~\ref{lem:shortstage}, using
+its endpoint as the next initial metric. This gives a continuous
+piecewise smooth pullback by diffeomorphisms. Uniqueness identifies
+the solutions across each restart after undoing the diffeomorphisms.
+Use \(A\) for circle
+averaging on either entire side, and \(B\) for averaging over both
+circles on the joining regions. We describe the positive half of
+each such region. Statements on the other half follow by reflection.
+For any diagonal torus metric write
+\[
+ H_T=l^2\dd y^2+e^{2U}\dd\alpha^2+e^{2V}\dd\beta^2,\qquad
+ \partial_x=l^{-1}\partial_y,\quad z=U-V,\quad
+ s=z_x,\quad M=(U_x+V_x)/s .
+\]
+Here \(x\) denotes arclength at one time, and \(M\) is used only
+where \(s\ne0\). At the start of stage \(j\)
+use \(Bq_j\), where \(q_j=q(\tau_j)\), to define \(z_j\). Let
+\(Y_j\) be the first positive \(y\) at which \(z_j=Z_j=Z(\tau_j)\).
+We call \(0\le y\le Y_j\) the active interval. We also use an outer
+margin through the first occurrence of \(z_j=Z_j+\theta/100\).
+We will have \(s>0\) up through that margin at each stage start.
+No monotonicity farther out is required. At \(j=0\), \(z_0=y\).
+Choose a smooth cutoff \(0\le\chi_j\le1\) in \(|z_j|\) with
+fixed translated profile, equal to one through \(Z_j\) and zero
+near the far end of the margin. Extend by zero beyond that margin
+and put
+\begin{equation}\label{eq:restart}
+ h_j=Aq_j+\chi_j(Bq_j-Aq_j),
+\end{equation}
+using just \(Aq_j\) off the two joining regions. This is smooth
+at the center since it equals the torus average there.
+
+Use Lemma~\ref{lem:shortstage} with
+\(h_*=h_j,\ q_*=q_j,\ d=\nu_j=\nu(\tau_j)\) and \(k=7\).
+We first give the construction under conditions that will be
+verified inductively. At the start we require
+\begin{equation}\label{eq:stage-in}
+ \mathcal{K}_0(h_j),\mathcal{K}_0(q_j)\le K,\qquad
+ \mathcal{K}_7(h_j)\le\Lambda_*,\qquad
+ \|q_j-h_j\|_{C^0(h_j)}\le \nu_j^{2/3}
+\end{equation}
+and \eqref{eq:action-size}. The torus action on the active intervals
+and the fiber action throughout each side preserve the initial
+reference metric \(h_j\) exactly. Define
+\[
+ H_T=Br,\qquad H=Ar+\widetilde\chi_j(Br-Ar)
+\]
+with \(H_T\) used on the active intervals only.
+The second, time-independent cutoff is one through
+\(|z_j|=Z_j-W/2\) and zero beyond \(Z_j-W/4\), with a fixed smooth
+profile after affine change of variable. It is extended by zero
+off the active intervals. Thus \(H\) is smooth
+across the center and is a warped product on each side. Write
+\[
+ H=h+\rho^2e^{2u-\tau}\dd\beta^2
+\]
+on the positive side and interchange \(\alpha,\beta\) on the
+negative side. At the stage start \(H=h_j\) everywhere and \(H_T=Bq_j\)
+on the active intervals. In particular the two cutoffs serve
+different purposes. The first creates the initial torus symmetry
+on the active intervals. The second uses that symmetry strictly
+inside those intervals throughout the comparison. Within a stage, with
+\(\delta_j=\nu_j^{1/4}\), the two metrics satisfy
+\begin{equation}\label{eq:comparison-evolution}
+ \partial_\tau H=-2\Ric_H-H+O(\delta_j),\qquad
+ \partial_\tau H_T=-2\Ric_{H_T}-H_T+O(\delta_j)
+\end{equation}
+in \(C^5(h_j)\). Both have bounded curvature derivatives through
+order five. In fact both are \(O(\delta_j)\)-close to \(r\) in
+\(C^7(h_j)\) by \eqref{eq:shortaverage}. By comparison with \(r\)
+they are \(O(\delta_j)\)-close to \(q\) in \(C^0(h_j)\) throughout
+the stage and in \(C^7(h_j)\) at its end.
+For the evolution, differentiate the fixed averages of \(r\) and
+compare Ricci tensors by the same bounds, using the local action
+isometries of \(h_j\). For example
+\(A\Ric_r-\Ric_{Ar}=A(\Ric_r-\Ric_{Ar})\).
+On the support of \(\widetilde\chi_j\) the starting metric is
+exactly \(Bq_j\). Its curvature bounds and the starting slope
+bounds give uniform \(h_j\)-bounds on derivatives of \(z_j\) of
+orders one through seven by \eqref{eq:torus-curv}. All derivatives
+of the cutoff through this order are therefore bounded, since
+\(W\ge1\). In particular the terms with differentiated cutoff in
+\(\Ric_H\) multiply differences of \(Ar\) and \(Br\) or of their
+derivatives, all small in the indicated norms.
+These estimates also bound jumps between stages where the corresponding
+objects are defined on both sides of the jump.
+
+\subsection{Hypotheses for one step and choice of constants}
+The initial curvature and closeness conditions \eqref{eq:stage-in}
+give the comparison on a whole interval, independently of what
+happens to the moving cuts. In order to construct the next initial
+metric we assume throughout the interval that
+\begin{align}
+ &1/2\le s\le 3/2,\quad |M|\le3/2
+          &&\text{on the active intervals},\label{eq:coarse1}\\
+ &|R_h+1|,\ |\dd u|_h\le 1/10
+          &&\text{on the parts }\Omega_\tau\text{ with } z\ge Z-W.
+          \label{eq:coarse2}
+\end{align}
+Here \(R_h=2K_h\), and \(\Omega_\tau\) denotes the whole base of
+one side outside the two indicated central portions, including all of
+its parts beyond the active intervals. We also require
+\begin{equation}\label{eq:coarse3}
+   1/3\le \partial_\tau z|_y\le 1
+    \quad\text{for } z\ge Z-W/2
+    \text{ within the active intervals}.
+\end{equation}
+We further require that each active torus coordinate circle and
+each side fiber have length at most \(\nu(\tau)\). These inequalities and
+\eqref{eq:coarse1}--\eqref{eq:coarse3} hold strictly at time zero.
+Indeed \(s=1/\sqrt2\), \(M=\mathfrak m(y)\), and near the outer
+end \(V_x=0\), \(U_x=1/\sqrt2\). There the first equation of
+\eqref{eq:neck-pde} gives \(\partial_\tau z|_y=1/2\) at time zero
+since the initial metric is locally invariant. On \(\Omega_0\)
+we have \(R_h=-1\) and \(|\dd u|\le Ca\). The largest active
+circle length is at most \(C\rho e^{Z_0}=o(\nu_0)\).
+Figure~\ref{fig:bands} shows where the estimates are used.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    axisline/.style={draw=ink!80,line width=.6pt},
+    guide/.style={draw=ink!40,densely dotted},
+    leftlabel/.style={anchor=east,align=right},
+    band/.style={line width=2pt,line cap=round,draw=ink}]
+  \draw[axisline,->] (0,0)--(10.88,0) node[right] {\(z_j\)};
+  \foreach \x in {0,4.3,6.10,7.76,8.66}
+    {\draw[guide] (\x,0)--(\x,1.95);
+     \draw[axisline] (\x,0)--(\x,-.09);}
+  \node[below] at (0,-.04) {\(0\)};
+  \node[below] at (4.3,-.04) {\(Z_j-W\)};
+  \node[below] at (6.10,-.04) {\(Z_j-\tfrac W2\)};
+  \node[below] at (7.76,-.04) {\(Z_j-\tfrac W4\)};
+  \node[below] at (8.8,-.04) {\(Z_j\)};
+  \node[leftlabel] at (-.2,1.85) {\(H_T\)};
+  \draw[band] (0,1.85)--(8.66,1.85);
+  \node[above,font=\footnotesize] at (4.33,1.9) {active interval};
+  \node[leftlabel] at (-.2,1.15) {\(H\)};
+  \draw[band] (0,1.15)--(6.10,1.15);
+  \draw[band,ink!50,dash pattern=on 1pt off 3pt] (6.10,1.15)--(7.76,1.15);
+  \draw[band,seam] (7.76,1.15)--(10.55,1.15);
+  \node[above,font=\footnotesize] at (2.65,1.16) {torus average};
+  \node[above,font=\footnotesize,fill=white,inner sep=1.2pt] at (9.53,1.18) {circle average};
+  \node[leftlabel] at (-.2,.47) {\(\Omega_{\tau_j}\)};
+  \draw[band,seam] (4.3,.47)--(10.55,.47);
+  \draw[fill=white,draw=seam,line width=.85pt] (4.3,.47) circle (.075);
+\end{tikzpicture}
+\caption{One half of a joining region at a stage start, with spacings
+distorted. The boundary of \(\Omega_{\tau_j}\) lies where the two
+comparison metrics agree. During the stage the boundary tracks
+\(z=Z(\tau)-W\), while the averaging regions stay fixed in \(y\).}
+\label{fig:bands}
+\end{figure}
+
+There are four points in the induction. In the following estimates
+all jumps compare the old terminal value with the new initial
+value on the common domain. A quantity asserted to be \(O(\delta_j)\)
+on a partial stage has the same bound as on a complete stage.
+
+\begin{enumerate}[leftmargin=1.8em]
+\item If \(U_x,V_x\) are bounded and \(s\) is bounded below
+positively, bounds for curvature derivatives through order \(i\)
+give bounds for positive derivatives of \(U,V,z\) through order
+\(i+2\), and for derivatives of \(s,M\) through order \(i+1\)
+in arclength or \(z\). Indeed
+\(U_{xx}+U_x^2=-K_{x\alpha}\), and likewise for \(V\), in the
+normalized coordinate frame parallel in \(x\). The frame's other
+connection coefficients are given by the two slopes. For nearby
+diagonal metrics, small intrinsic \(C^i\) differences give small
+differences of the logarithms and their derivatives through order
+\(i\), with the same rate. For example the difference of the
+\(U\)'s is half the logarithm of the ratio of the angular entries
+evaluated on the same unit angular field. This field and its
+derivatives are bounded by the preceding formulas. The same argument
+applies to warped products using the unit fiber field and the mixed
+curvature \(-\Hess u-\dd u\otimes\dd u\). These observations also
+justify taking components of the errors in
+\eqref{eq:comparison-evolution} in these frames.
+
+\item At a stage start the generator bounds in
+Lemma~\ref{lem:shortstage} follow if the torus lengths on the active
+intervals and the fiber lengths throughout each side are bounded by
+\(\nu_j\), with bounded logarithmic gradients. Indeed a coordinate
+circle generator has covariant derivative bounded by its length
+times a fixed multiple of the logarithmic gradient. On the torus
+part the slope bounds follow from \eqref{eq:coarse1}, elsewhere
+from \eqref{eq:coarse2}. We will improve the length bounds to
+\(o(\nu)\), uniformly as \(n\to\infty\). On the outer part
+where \(H\) and \(H_T\) differ, the two metrics are
+\(O(\delta_j)\)-close. Also \(|z-z_j|\le C\theta+C\delta_j\)
+on the active intervals by the zeroth-order evolution bound. In
+particular \(H=H_T\) for \(0\le z\le Z-3W/4\) when \(n\) is
+large. No bound on the accumulated motion in the original coordinates
+over many stages is used.
+
+\item At \(Y_j\), \(z=Z_j\) initially. While
+\(z\ge Z-W/2\), the gap \(z-Z\) increases at speed at least
+\(1/3-1/4=1/12\) and at most \(3/4\), by \eqref{eq:coarse3}.
+A first exit is therefore impossible. In particular the range
+in \(z\) contains \([0,Z(\tau)]\) at every intermediate time,
+and at the endpoint
+\(z(Y_j)\ge Z_{j+1}+\theta/12\).
+The metric \(Bq_{j+1}\) differs from \(H_T\) by
+\(O(\delta_j)\) through order seven there and on the whole
+old active interval. Thus the next active interval and its outer
+margin lie strictly inside the old active interval. In fact
+\(z_{j+1}(0)=0\) by reflection, the slope remains positive by
+\(C^1\) comparison, and the error at \(Y_j\) is smaller than
+\((1/12-1/100)\theta\) for large \(n\). No torus averaging
+estimate on the old outer margin is needed. All jumps in the
+logarithmic variables and their derivatives used below are
+\(O(\delta_j)\). Bounds in the \(z\) coordinate at a switch can
+be compared either at the same \(y\) or at the same \(z\) in the
+common range, by the slope and derivative bounds. The new domain
+\(\Omega_\tau\) is the same base except for
+\(O(\delta_j)\) normal displacements at its two inner boundaries.
+
+\item On that common region the cutoff for \(h_{j+1}\) uses the
+two averages of the new endpoint as in
+Section~\ref{sec:combine}. Its argument \(z_{j+1}\) is computed from the
+new torus average, whose logarithmic slopes are bounded by the
+preceding item. Hence \eqref{eq:splice-est} gives
+\[
+ \|h_{j+1}-q_{j+1}\|_{C^6(h_j)}\le C\nu_j,\qquad
+ \mathcal{K}_7(h_{j+1})\le C_*+C(1+\Lambda_*)\sqrt{\nu_j}.
+\]
+These estimates also cover the parts with only one average.
+Since \(\nu_{j+1}=e^{-\theta/8}\nu_j\), the first estimate
+ensures the next initial closeness in \eqref{eq:stage-in}. The
+zeroth curvature bounds for both metrics follow, with a vanishing
+error, from that for the old \(H\) at the endpoint. The metric
+\(h_{j+1}\) differs from the old \(H\) by \(O(\delta_j)\) through
+order six. The same bound holds for \(Bq_{j+1}-H_T\) on the new
+active interval. In particular the comparison of logarithms here
+uses relative tensor norms even when both circle lengths tend
+to zero.
+\end{enumerate}
+
+\smallskip
+\noindent\emph{Order of choices.} The estimates below give a
+universal bound \(K_0\) on the curvatures of \(H,H_T\) and strict
+improvements of \eqref{eq:coarse1}--\eqref{eq:coarse3} and of the
+length bounds. The leading constants there use only the displayed
+coarse bounds and the fixed initial profile. Choose \(K\) larger
+than \(2K_0\) and the initial curvature bound, then \(\theta\)
+as in Lemma~\ref{lem:shortstage}, and \(\Lambda_*\) strictly
+greater than both the initial bound and \(C_*(K,\theta,7)\).
+In Lemma~\ref{lem:shortstage} at order seven take
+\(L_*=\Lambda_*\) and \(L\le1+\Lambda_*\). There is no dependence
+of \(C_*\) on \(\Lambda_*\). The generator constant \(C_0\) can be
+fixed from the preliminary slope bounds.
+Finally take \(n\) large depending on these fixed choices. Errors
+\(O(\delta_j)\) may have constants depending on all these choices,
+but \(\sum_{j\ge0}\delta_j=O(e^{-Z_0/2})\).
+At a restart we first use \eqref{eq:restart} to construct \(h_{j+1}\)
+and the new coordinates from the old stage. Its zeroth curvature
+bound follows by closeness to the old \(H\), and the derivative
+bounds follow by the fourth item. The length and spatial coarse
+bounds transfer with strict room by the first three items.
+Condition \eqref{eq:coarse3} follows at a stage start from the
+spatial estimates and the equation there. We may therefore argue
+on an initial sequence of intervals up to a first failure,
+allowing a partial final interval. At a switch a possible new
+boundary layer of \(\Omega_\tau\) is handled on the wider band
+\(\abs{z-(Z-W)}\le W/4\) estimated below. The constants in estimates
+that tend to zero with \(n\) may depend on \(K,\theta,\Lambda_*\).
+Only the final upper bound on curvature has to be independent of
+these three constants.
+
+\subsection{Estimates on the joining regions}
+Write \(o_n(1)\) for a quantity tending to zero as \(n\to\infty\),
+uniformly over the stages under consideration. On a side the warped
+equations \eqref{eq:comparison-evolution} become
+\begin{align}
+ \partial_\tau h&=-(R_h+1)h+2\dd u\otimes\dd u+
+                    \Lie_{\nabla u}h+O(\delta_j), \notag\\
+ \partial_\tau u&=\Delta_h u+|\dd u|^2+O(\delta_j).
+ \label{eq:side}
+\end{align}
+On the torus region, keeping \(y\) fixed, they give
+\begin{align*}
+ \partial_\tau U&=U_{xx}+(U_x+V_x)U_x-1/2+O(\delta_j),\\
+ \partial_\tau V&=V_{xx}+(U_x+V_x)V_x-1/2+O(\delta_j),\\
+ \partial_\tau\log l&=U_{xx}+V_{xx}+U_x^2+V_x^2-1/2+O(\delta_j).
+\end{align*}
+Indeed the three sectional curvatures are \eqref{eq:torus-curv}.
+Put \(v=V+\tau/2-\log\rho\), so \(M=1+2v_z\). In the variable
+\(z\), the equations are
+\begin{align}
+ \partial_\tau z|_y&=s s_z+Ms^2+O(\delta_j),\notag\\
+ \partial_\tau s|_z&=s^2 s_{zz}+F(s,M)+O(\delta_j),\qquad
+ F(s,M)=\tfrac12 s(1-s^2(1+M^2)),\notag\\
+ \partial_\tau v|_z&=s^2 v_{zz}+O(\delta_j),\qquad
+ \partial_\tau M|_z=(s^2 M_z)_z+O(\delta_j).
+ \label{eq:neck-pde}
+\end{align}
+Indeed use
+\([\partial_\tau|_y,\partial_x]=-(\partial_\tau\log l)\partial_x\)
+and subtract \(\partial_\tau z|_y\,\partial_z\) when changing time
+derivative. For example, since \(U_x+V_x=Ms\), the fixed-\(y\)
+derivative of \(s\) is \(s_{xx}+Ms s_x+F(s,M)+O(\delta_j)\).
+Substituting \(s_{xx}=s^2s_{zz}+s_xs_z\) cancels the transport
+terms in the new coordinate. The same cancellation gives the
+equation for \(v\), which we differentiate for \(M\). The errors in the equations for \(s,M\) have first
+\(z\)-derivatives of order \(O(\delta_j)\) by the preceding
+derivative estimates. The functions \(s,M\) extend across zero as
+even and odd functions respectively.
+
+\subsection{The fiber}
+On \(z\ge0\) we have \(v_z(0)=-1/2\). Choose absolute constants
+\(D>\sqrt2\,(3/2)\), \(C/D>1/2\), and set
+\[
+ \mathcal B(\tau,z)=C\sqrt{1+\tau}
+       \exp\big(-z/(D\sqrt{1+\tau})\big).
+\]
+The supersolution inequality follows from
+\[
+ \frac{(1+\tau)(\mathcal B_\tau-s^2\mathcal B_{zz})}{\mathcal B}
+ =\frac12+\frac{z}{2D\sqrt{1+\tau}}-\frac{s^2}{D^2}>0 .
+\]
+Multiply \(\mathcal B\) by a fixed smooth
+cutoff translated to be one through \(z=Z-3W\), zero beyond
+\(Z-3W+1\), and extend by zero on the rest of the side. Denote
+the result by \(\widetilde{\mathcal B}\). The cutoff costs at most
+\(C'e^{-c\sqrt{Z_0+\tau}}\) in the differential inequality, by the
+explicit formula and \(Z=Z_0+\tau/4\). Its support lies where \(H=H_T\)
+so \(u=v\) there. The functions
+\[
+ -a-J(\tau),\qquad a+J(\tau)+\widetilde{\mathcal B}
+\]
+are lower and upper barriers for \(u\) on the whole side. Here
+\(J(0)=0\), with derivative \(C'(\delta_j+e^{-c\sqrt{Z_0+\tau}})\)
+and upward jumps \(C'\delta_j\) at the stage ends, for sufficiently
+large fixed \(C'\). Indeed use \eqref{eq:neck-pde} on the support of the cutoff
+and \eqref{eq:side} off it. At a first contact inside the support,
+both functions are independent of the angular variable and changing
+from fixed \(y\) to fixed \(z\) does not change the time derivative
+of their difference at a spatial extremum. Outside the support the
+comparison is with a spatial constant, so the gradient term vanishes
+at contact. The strict slope inequalities
+at zero preclude a first violation there, since the inward
+derivatives of the lower barrier, solution and upper barrier are
+\(0,-1/2,-C/D\), in decreasing order. At a switch the changes
+of \(u,z\) are \(O(\delta_j)\), and \(\partial_z\widetilde{\mathcal B}\)
+is uniformly bounded. The initial inequality follows from
+\eqref{eq:neck-start} by enlarging \(C\).
+The integral of \(e^{-c\sqrt{Z_0+\tau}}\) is at most
+\(C(1+\sqrt{Z_0})e^{-c\sqrt{Z_0}}\), so \(J=o(a)\).
+The exponential barrier itself is \(o(a)\) at \(z\ge Z-4W\).
+This proves
+\begin{equation}\label{eq:tiny-fiber}
+ |u|\le a+o(a) \quad\text{for }z\ge Z-4W
+ \text{ and on the rest of the side beyond the active interval}.
+\end{equation}
+Also \(z\le Z+1\) on the positive active interval by
+\eqref{eq:coarse3} and monotonicity in \(y\). Thus
+\[
+ e^U+e^V \le C\rho\exp\big(Z-\tau/2+C\sqrt{1+\tau}\big)
+             =o(\nu)
+\]
+there, using \(u=v+O(\delta_j)\) on the overlap. The full side
+fiber length is \(o(\nu)\) as well. Indeed after division by
+\(\nu\) the upper bound has exponential factor
+\(e^{-Z_0-\tau/8+C\sqrt{1+\tau}}\), uniformly small in time.
+
+On the enlarged part \(z\ge Z-3W\), including the rest of the
+base, the first and second derivatives of \(u\) are \(o_n(1)\).
+In fact \eqref{eq:coarse1}--\eqref{eq:coarse2} and closeness of
+the two metrics on the overlap give a bounded gradient everywhere.
+The warped mixed curvature and its horizontal derivatives give
+uniform bounds on \(\nabla_h^i u\) through at least order three,
+as in Section~\ref{sec:flows}. Interpolate using
+\eqref{eq:tiny-fiber} on geodesic segments of length at most one.
+These stay in its
+domain since the gradient of \(z\) in the intervening band is
+bounded. The same smallness holds for \(V_x,V_{xx}\) in that band
+and out to the active endpoints. Consequently \(M=1+o_n(1)\)
+there. Moreover, on \(z\ge Z-W\) in the active interval,
+\[
+ \partial_\tau z|_y=-K_{h_T}-V_{xx}-V_x^2+O(\delta_j),
+ \qquad h_T=\dd x^2+e^{2U}\dd\alpha^2 .
+\]
+Both base curvatures are the respective horizontal sectional
+curvatures of the warped products. The \(C^2\) comparison on the
+overlap gives \(K_{h_T}=K_h+O(\delta_j)\). Hence
+\[
+ .45-o_n(1)\le \partial_\tau z|_y\le .55+o_n(1),
+\]
+strictly improving \eqref{eq:coarse3}.
+
+\subsection{The slopes}
+On the full active interval, the maximum principle for the last
+equation in \eqref{eq:neck-pde} gives \(|M|\le1+o_n(1)\), by the
+outer endpoint estimates, reflection and the initial profile.
+In all such comparisons a bound with a fixed strict margin is
+unaffected by the jumps \(O(\delta_j)\), whose sum is \(o_n(1)\).
+More explicitly one adds to an upper barrier the sum of prior
+jump bounds and the integral of the error bounds, and subtracts
+these from lower barriers where the reaction points inward.
+The parabolic comparisons on a moving interval follow by the
+usual first-contact argument in its interior, or by rescaling the
+interval to a fixed one. At a switch compare first at fixed \(y\).
+For a fixed \(z\) in the common range the correction in arclength
+is \(O(\delta_j)\) since \(s\ge1/2\). The spatial derivatives needed
+to make this correction are bounded.
+
+At the positive endpoint \(y=Y_j\) one has
+\[
+ .66\le s\le .76 .
+\]
+Indeed \(U_x=s+V_x\) is positive on the outer band \(z\ge Z-W\).
+Along this band, of arclength at least \(2W/3\), it satisfies
+\[
+ (U_x)_x=-K_{h_T}-U_x^2,\qquad
+ .45-o_n(1)\le -K_{h_T}\le .55+o_n(1).
+\]
+Comparing with the constant-coefficient Riccati equations gives
+\(U_x\) between \(\sqrt{.45}-o_n(1)\) and
+\(\sqrt{.55}+o_n(1)\) at the endpoint, using the positive lower
+bound and bounded upper bound of its initial value on the band.
+Now \(s(0,\cdot)=1/\sqrt2\). The equation for \(s\) and its
+inward-pointing reaction yield on the full interval
+\begin{equation}\label{eq:slopes}
+ .65\le s\le1.1,\qquad |M|\le1+o_n(1).
+\end{equation}
+For instance compare first with constants \(.655,1.05\), allowing
+the vanishing total errors. This strictly improves
+\eqref{eq:coarse1}.
+
+We also need the curvature at the moving cuts \(z=Z-W\).
+On \(Z-3W\le z\le Z\) the difference \(f=s-1/\sqrt2\)
+satisfies
+\[
+ f_\tau-s^2 f_{zz}=-s(s+1/\sqrt2)f+o_n(1).
+\]
+For a sufficiently small absolute \(c>0\), upper and lower
+barriers are given by the positive and negative of
+\[
+ C\big(e^{-c(z-Z+3W)}+e^{-c(Z-z)}\big)+o_n(1).
+\]
+Indeed the reaction coefficient exceeds a fixed positive constant,
+while the time derivative and diffusion cost at most
+\(c/4+(3/2)^2c^2\) times each exponential. For the final term use
+a uniform bound for the forcing divided by the lower bound on the
+reaction coefficient, plus the cumulative jump allowances through
+the current stage. Compare at the same \(z\) at each switch.
+The large constant \(C\) handles the lateral boundaries and
+\(f\) vanishes initially.
+Thus near the cuts, say on \(|z-(Z-W)|\le W/4\),
+\[
+ s=1/\sqrt2+o_n(1),\qquad s_z=o_n(1),\qquad
+ K_h=-1/2+o_n(1).
+\]
+Interpolation on a slightly wider band gives the derivative estimate
+by the uniform second derivative bound. The curvature estimate uses
+\(U_x=s+V_x\), \(U_{xx}=s s_z+V_{xx}\) and \(H=H_T\).
+
+\subsection{Scalar curvature on the sides}
+Put \(D_u=|\dd u|^2\), \(S=1+R_h-D_u\). By \eqref{eq:side}
+and the calculation of \eqref{eq:scalar},
+\begin{equation}\label{eq:side-scalar}
+ (\partial_\tau-\Delta_h-\nabla u\cdot\nabla) S
+ =-S+S^2+D_u^2+2(\Delta_h u)^2+O(\delta_j).
+\end{equation}
+Here the error uses at most two derivatives of the errors in
+\eqref{eq:side}. On \(\Omega_\tau\) the derivative terms on the
+right are \(o_n(1)\). The moving boundary values are \(o_n(1)\)
+by the last paragraph, and \(S(0)=-D_u(0)=O(a^2)\).
+The maximum principle gives \(|S|=o_n(1)\) there. Indeed on the
+coarse range the linear reaction coefficient \(1-S\) is at least
+\(1/2\). At a switch any added points lie in the cut band already
+estimated. Thus \(R_h+1=S+D_u=o_n(1)\), and the gradient bound from
+\eqref{eq:tiny-fiber} gives the second improvement in
+\eqref{eq:coarse2}.
+
+\subsection{Curvature in the joining regions}
+On the sides over \(\Omega_\tau\) the preceding estimates bound
+curvature by an absolute constant. To obtain such a bound in the
+active intervals, put \(P=s_z,\ Q=M_z\), and
+\[
+ \mathcal{D}=\partial_\tau|_z-s^2\partial_{zz}-2sP\partial_z .
+\]
+Only in the next calculation, omit additive \(O(\delta_j)\) errors
+in the differential identities. Equation \eqref{eq:neck-pde} gives
+\[
+ \mathcal{D}s=F-2sP^2,\quad \mathcal{D}M=0,\quad
+ \mathcal{D}P=F_s P+F_M Q,\quad
+ \mathcal{D}Q=2sP Q_z+2(P^2+s P_z)Q .
+\]
+For a large absolute constant \(A\) put \(Y=A P^2+Q^2\) and
+\(D_{\mathrm q}=6-s^2-M^2\). In the preliminary range \(3/2\le D_{\mathrm q}\le6\).
+We have
+\[
+ \mathcal{D}D_{\mathrm q}=6s^2P^2+2s^2Q^2-2sF,\qquad
+ \mathcal{D}Y\le C_A Y+C P^2 Q^2+C A^{-1}Q^4 .
+\]
+For the second inequality the terms \(4sPQQ_z,4sP_z Q^2\)
+are estimated by Young's inequality against
+\(-2s^2 Q_z^2-2A s^2P_z^2\). The last two positive terms are
+at most \(C A^{-1}Y Q^2\), with \(C\) independent of \(A\).
+Thus, for \(J=Y/D_{\mathrm q}\), restoring the errors and taking \(A\)
+large enough,
+\[
+ \left(\mathcal{D}-2s^2\frac{(D_{\mathrm q})_z}{D_{\mathrm q}}\partial_z\right)J
+ =\frac{\mathcal{D}Y-J\mathcal{D}D_{\mathrm q}}{D_{\mathrm q}}
+ \le C_A(1+J)-c_A J^2 .
+\]
+Indeed the errors in the equations of \(s,M,P,Q\) are each at
+most one for large \(n\), contributing at most \(C_A(1+J)\).
+The term \(-c J(P^2+Q^2)\) after absorption controls \(-c_A J^2\).
+
+At the outer endpoints \(U_{xx}\) is bounded by
+\eqref{eq:torus-curv} and the base curvature bound, and \(V_{xx}\)
+is small. Thus \(P,Q\) are bounded there independently of the
+comparison constants. Their initial bounds use only the fixed
+profile in \eqref{eq:neck-start}. The maximum principle on the
+full interval including its reflected half now bounds \(J\).
+At switches its changes are \(O(\delta_j)\) by the preliminary
+derivative bounds, with sum less than one for large \(n\).
+One may take a constant upper barrier above the initial and
+endpoint bounds and the positive root of the displayed quadratic,
+adding the cumulative jump bounds.
+
+The slopes \(U_x,V_x\) and their first \(x\)-derivatives are
+therefore bounded independently of the comparison constants.
+This gives the required \(K_0\) by \eqref{eq:torus-curv}, also
+for \(H\) by closeness on the overlap. The bootstrap described
+in Section~\ref{sec:iteration} closes. The true normalized flow has curvature bounded by \(2K+1\)
+on every interval by the short-time curvature estimate starting at
+\(q_j\). The duration \(\theta\) is fixed, so it is immortal.
+
+\subsection{Higher derivatives for a fixed example}\label{sec:allorders}
+Fix \(n\) once and for all sufficiently large for these conclusions
+and for the energy argument below. The approximation required by
+\cite[Theorem~1.4(e)]{BI} involves arbitrarily high derivative
+orders for this \emph{one} flow. We claim that \(\sup_j\mathcal{K}_k(h_j)<\infty\) for every
+\(k\). It holds through order seven. If it holds through order
+\(k-1\), \(k\ge8\), put \(L_j=1+\mathcal{K}_k(h_j)\). For all
+sufficiently late stages the threshold on \(d=\nu_j\) in
+Lemma~\ref{lem:shortstage} holds at order \(k\), independently
+of \(L_j\). The same construction of \(h_{j+1}\), with uniformly
+bounded logarithmic slopes and the same translated cutoff, gives
+by \eqref{eq:splice-est}
+\[
+ L_{j+1}\le 1+C_*+C\sqrt{\nu_j}\,L_j .
+\]
+The multiplier is eventually less than \(1/2\), and the finitely
+many earlier values are finite by smoothness. This proves the
+claim by induction. In particular \eqref{eq:splice-est} gives
+\(\|q_j-h_j\|_{C^i(h_j)}\to0\) at every fixed order \(i\).
+The change to the new connection costs only bounded factors by
+\eqref{eq:stage-metric}, \eqref{eq:shortaverage} and the cutoff
+bounds.
+
+The last assertion of Lemma~\ref{lem:compare} now gives
+\(\|q-r\|_{C^i(r)}\to0\) throughout each stage. The convergence
+holds also with the initial connection by \eqref{eq:stage-metric}.
+It follows by averaging and
+\eqref{eq:shortaverage} that, as
+\(\tau\to\infty\), for each fixed \(i\),
+\begin{equation}\label{eq:graph-approx}
+ \|q-H\|_{C^i(H)}=o(1),\qquad
+ \|q-H_T\|_{C^i(H_T)}=o(1)\quad\text{on the active intervals}
+\end{equation}
+with the first estimate valid on the whole manifold.
+Both comparison metrics have bounded intrinsic curvature derivatives
+of all orders. The conclusion includes the switching times.
+\end{proof}
+
+\section{Pinching inside each Seifert piece}\label{sec:multi-pinching}
+
+\subsection{Integrals with moving boundary}
+For one of the bases \(\Omega_\tau\), let \(A,E,\V,Q_0\) denote
+area, energy, unnormalized variance and the integral called \(Q\)
+in \eqref{eq:energy-def}, using \(h,u\). Write \(A_*=8\pi\)
+as before. The boundary speed is bounded. Its normal component
+is \((1/4-\partial_\tau z|_y)/s\) up to sign, and
+\(\partial_\tau z|_y\) is bounded by \eqref{eq:neck-pde}
+and the derivative estimates. The boundary length is \(O(\nu)\).
+Its geodesic curvature is bounded by the slope estimates. In particular Gauss--Bonnet gives
+\(\int_{\Omega_\tau} R_h\dA_h=-A_*+O(\nu)\), and \(A\)
+is uniformly bounded. At the initial time,
+\begin{equation}\label{eq:side-initial}
+ A(0)=A_*+O(\nu_0),\qquad
+ E(0)\le Ca^2b,\qquad
+ \V(0)\ge a^2(A_*-Cb-C\nu_0).
+\end{equation}
+Indeed the discarded hyperbolic cusp areas are bounded by a
+constant times the cutting circumferences. Before truncation the
+function has zero mean by exchange of the pants, and only the two
+unit-width transition strips of area \(O(b)\) lose squared mass.
+All integrals here, including \(\int S_-\dA_h\) below, have jumps
+\(O(\delta_j)\) by the metric and field estimates and the boundary
+displacement bound.
+
+The equations \eqref{eq:side} give on each smooth stage
+\begin{align}
+ A'&=-\int_{\Omega_\tau} S\dA_h+O(\delta_j)
+     =A_*-A+E+O(\delta_j),\notag\\
+ E'&\le -Q_0+O(\delta_j),\notag\\
+ \V'&=-2E-\int_{\Omega_\tau}(u-\bar u)^2 S\dA_h+O(\delta_j),
+ \label{eq:side-integrals}
+\end{align}
+where \(\bar u\) is the current mean. These are the earlier closed
+identities up to the errors. Indeed the Lie derivative gives
+boundary transport by \(\nabla u\) of each density, and the
+moving boundary gives its own transport term. Both are bounded
+by \(C\nu\). The integrations by parts in \(E',\V'\)
+introduce boundary integrals of
+\(2(\Delta u)\partial_{\mathbf n} u\) and \(2(u-\bar u)\partial_{\mathbf n} u\),
+also of size \(O(\nu)\). All differential equation errors are
+\(O(\delta_j)\) on bounded area. The term involving the derivative of the mean
+integrates to zero as before.
+
+For \(I=\int_{\Omega_\tau} S_-\,\dd A_h\),
+\[
+ I'\le-I+O(\delta_j)
+\]
+in the weak sense on a stage. In fact the equation
+\eqref{eq:side-scalar} for the negative part yields reaction at
+most \(-S_--S_-^2+O(\delta_j)\), and
+\((\partial_\tau-\Lie_{\nabla u})\dd A_h=(-S+O(\delta_j))\dd A_h\)
+cancels the quadratic term. Use smooth convex approximations
+to \(S_-\) with first derivatives bounded by one, drop the
+nonpositive second-derivative term, and pass to the limit. The
+boundary flux is bounded by
+\(\int_{\partial\Omega_\tau}|\nabla S|\le C\nu\).
+Initially \(I(0)=E(0)\). Put \(\eta=e^{-Z_0/2}\). In these integral inequalities
+the total of the time-integrated errors and jumps is \(O(\eta)\). The first line of
+\eqref{eq:side-integrals} gives \(A\ge A_*-C\eta\), so for any
+\(T>0\)
+\[
+ \int_0^T\!\!\int_{\Omega_\tau}|S|\dA_h\,\dd\tau
+ \le A(0)-A(T)+2\int_0^T I\,\dd\tau+C\eta
+ \le C(a^2b+\eta).
+\]
+It follows that
+\begin{align}
+ E(T)+\int_0^T Q_0\,\dd\tau&\le C(a^2b+\eta),\notag\\
+ \V(T)&\ge A_*a^2-2\int_0^T E\,\dd\tau-C(a^2b+\eta).
+ \label{eq:side-loss}
+\end{align}
+
+\subsection{A compact auxiliary double}
+To use the estimates on pants, attach an annulus at each cut.
+Choose \(x=0\) at the cut, increasing into \(\Omega_\tau\).
+For \(-2\le x\le4\) we are in the region where \(H=H_T\)
+and have
+\[
+ h=\dd x^2+e^{2U(x)}\dd\alpha^2,\qquad
+ U_x=1/\sqrt2+o_n(1),\qquad U_{xx}=o_n(1).
+\]
+Put \(w_0=e^{U(0)}\le C\nu\), and choose a sufficiently
+large fixed \(D_0>4\). Extend the base at the cut to
+\([-D_0,0]\). Keep the actual product formulas down to \(x=-1\).
+On \([-D_0,-2]\) use the warping function
+\[
+ w_*(x)=w_0
+    \frac{\cosh((x+D_0)/\sqrt2)}{\cosh(D_0/\sqrt2)} .
+\]
+On \([-2,-1]\) interpolate smoothly in the logarithm between
+\(w_*\) and \(e^U\), with a fixed cutoff constant near the ends.
+Their logarithms differ on this interval in \(C^2\) by at most
+\(O(e^{-\sqrt2D_0})+o_n(1)\). On the same interval cut \(u\)
+smoothly to zero toward the attached annulus and extend it by
+zero. Write the resulting surface and fields as
+\((\widehat\Omega,\hat h,\hat u)\). Its area and each integral
+\(E,\V,Q_0\) change by at most \(C\nu\), since the modified
+and added regions have this area and all relevant quantities are
+bounded there. This construction does not change the actual fields
+on \(\Omega_\tau\). The new boundary is geodesic. The metric and
+function extend smoothly to the double by even reflection, since
+\(w_*\) is even about \(-D_0\) and \(\hat u\) vanishes there on
+a neighborhood. First fixing \(D_0\) and then taking \(n\) large we obtain
+\(-.6\le K_{\hat h}\le-.4\), since the curvature of
+\(\dd x^2+f(x)^2\dd\alpha^2\) is \(-f''/f\).
+The estimates of Section~\ref{sec:allorders} also give uniform
+bounds at each fixed order on curvature derivatives and on
+derivatives of \(\hat u\). On the added annuli this uses bounds for
+all positive-order derivatives of the logarithms of the warping
+functions on the interpolation strips.
+
+The double is closed of genus three. Uniformize it to a metric
+\(k\) of curvature \(-1\).
+Comparison of conformal factors as in \eqref{eq:phi} gives
+\(k\le\hat h\le4k\). The reflection is an isometry of \(k\)
+by uniqueness, so the two new boundary circles are \(k\)-geodesics
+of lengths \(O(\nu)\). Straighten the two marked internal cuffs
+in each half simultaneously with these geodesics. The straightened
+curves stay in the correct half and free homotopy classes. Indeed
+a lift of a half is convex, being an intersection of hyperbolic
+half-planes bounded by lifts of the new cuffs. The axis of a
+nonperipheral element of its group lies in the interior, by taking
+limits of segments between positive and negative iterates of a
+point. By \cite[Corollary~6.3.23]{M} the curves give two pairs of
+pants in each half, each with two internal cuffs and one new
+boundary cuff.
+Let \(l\) be the sum of the two internal lengths in the chosen
+half. Let \(l_h\) be the sum of the infima of the lengths of
+representatives of the same two classes in \(\Omega_\tau\),
+measured in its original metric \(h\). Then
+\begin{equation}\label{eq:length-compare}
+ c\,l_h\le l\le C l_h .
+\end{equation}
+Indeed \(\hat h,h\) are uniformly equivalent on their common
+domain, and retraction of each added annulus by projection onto
+\(x=0\) has Lipschitz constant at most
+\(C\cosh(D_0/\sqrt2)\). Along a stage \(l_h\) is continuous, using
+smooth identifications of the moving domains. At a switch \(l_h\)
+changes by at most a factor \(1+C\delta_j\). To see this, use
+identity away from the cuts and move the boundary through the
+\(O(\delta_j)\) arclength discrepancy using a fixed smooth cutoff
+on a unit strip, with angular coordinate unchanged. The bounded
+logarithmic slopes and the pointwise metric comparison give this
+bilipschitz bound. These identifications preserve the marked classes.
+
+\subsection{Decay of the internal lengths}
+When \(l_h\) is sufficiently small, \(\V\ge6\pi a^2\), and \(n\)
+is sufficiently large, Proposition~\ref{prop:coercive} gives
+\begin{equation}\label{eq:graph-coercive}
+ a^2l_h\le C(E+\nu),\qquad
+ a^2E\le C(Q_0+\nu).
+\end{equation}
+Indeed, on \(\widehat\Omega\) we have \(|\hat u|\le2a\)
+and \(\partial_{\mathbf n}\hat u=0\) on both exterior cuffs.
+The variance there is at least \(6\pi a^2-C\nu\ge4\pi a^2\),
+and the energy is at most \(C(a^2b+\eta+\nu)\le\delta_*a^2\),
+by \eqref{eq:side-loss}. Both interior lengths are small by
+\eqref{eq:length-compare}, and the exterior lengths are \(O(\nu)\).
+Thus the two-pants assertion of Proposition~\ref{prop:coercive}
+applies on the half of the double. Returning to \(\Omega_\tau\)
+costs \(O(\nu)\) in each integral, giving \eqref{eq:graph-coercive}.
+
+Initially \(l_h\le Cb\) and \(\V\ge7\pi a^2\) by
+\eqref{eq:side-initial}. As long as the
+conditions for \eqref{eq:graph-coercive} hold, that estimate and
+\eqref{eq:side-loss} give
+\[
+ l_h(T)+\int_0^T E\,\dd\tau\le C(b+\eta/a^2),\qquad
+ \V(T)\ge A_*a^2-C(b+\eta/a^2).
+\]
+Since \(b=o(a^2)\), these improve the conditions strictly, with
+room for the vanishing jumps, and so hold for all time. Now
+\eqref{eq:side-integrals} and \eqref{eq:graph-coercive} give
+\(E'\le-ca^2E+C\delta_j\) with jumps of size \(C\delta_j\).
+Decreasing \(c\) so that \(ca^2<1/32\), integration yields
+\begin{equation}\label{eq:graph-exp}
+ E(\tau)+l_h(\tau)\le C_n e^{-c a^2\tau}.
+\end{equation}
+In this integration \(\delta_j=e^{-Z_0/2-\tau_j/32}\),
+so both the continuous and discrete forcing terms are summable
+even with weight \(e^{ca^2\tau}\).
+In particular \(A\to A_*\) by \eqref{eq:side-integrals} and
+\(I\to0\) by its differential inequality, since the jumps in
+both quantities tend to zero and are summable.
+
+All the internal and artificial cuffs of the auxiliary double
+become exponentially short. Their lengths also have exponential
+lower bounds with constants allowed to depend on the fixed example.
+For internal cuffs use the bound on \(|\partial_\tau h|_h\) from
+\eqref{eq:side}, bounded cut speeds, and
+\eqref{eq:length-compare} applied separately to each class.
+Indeed, extend the normal boundary velocity with a fixed cutoff
+on the unit torus strip, as a vector field with bounded first
+derivative, and use its flow to identify domains during a stage.
+Lengths then distort at most exponentially, with summable
+multiplicative corrections at the switches. For an artificial cuff
+use \(w_0=e^{Z-W+V}\) at the cut and \eqref{eq:tiny-fiber}, since
+its \(k\)-length is comparable to \(w_0/\cosh(D_0/\sqrt2)\).
+
+\section{The six torus regions and their geometry}\label{sec:gmodels}
+\subsection{Diameters and the lower bound on the number of cuts}
+\label{sec:graph-map}
+In the auxiliary surfaces fix a small positive circumference
+threshold \(\lambda\le\lambda_*\) in Lemma~\ref{lem:collar},
+independent of time. Use the whole marked pants decomposition in
+each double, including the artificial cuffs.
+All collar radii are comparable to \(\tau\) for the fixed example.
+Every added annulus lies within bounded \(k\)-distance of its
+artificial cuff by radial projection, hence in its collar for late
+time. Disjointness through radius \(R_i+2\) now places all four
+internal collars, including the strips for smoothing, in the
+original domains \(\Omega_\tau\). Cutting out the internal collars
+through radius \(R_i\) leaves two connected pieces on each side.
+Indeed this holds on \(\widehat\Omega\) by the pants decomposition,
+and the retraction onto \(\Omega_\tau\) preserves the two pieces
+and fixes the internal collars.
+The intrinsic diameters of \(\Omega_\tau\) in \(h\) are \(O(\tau)\),
+by the collar and truncated-pants estimates on \(\widehat\Omega\),
+followed by the uniformly Lipschitz retraction. The same upper bound
+holds for their preimages in \(H\) by the warped product formula.
+The two joining regions \(|z|\le Z-W\) have diameter \(O(\tau)\)
+in \(H_T=H\), by \eqref{eq:slopes} and the short circle lengths.
+
+Use a graph with four vertices for the four remaining core pieces
+and six unit edges, one for each of the four internal collars and
+two joining regions. Here the vertex pieces still contain the
+outer parts of the cusp collars. We will move those parts into the
+product regions when constructing the admissible metric.
+The vertices all have degree three, with
+distinct incident edges and no loops. Collapse the preimages of
+the core pieces to the corresponding vertices. Use the affine
+rescaling of the radial \(k\)-coordinate to \([0,1]\) on each
+internal collar, and of \(z\) to \([0,1]\) on each joining region.
+This gives a continuous surjection of Lipschitz constant
+\(O(\tau^{-1})\) for \(H\) and hence also for \(q\), by metric
+comparison and the bounded slope \(s\). The induced homomorphism
+on fundamental groups is onto by path lifting as in
+Section~\ref{sec:count}. The map also proves the matching lower
+diameter bound. Undoing the gauge and normalization gives diameter
+comparable to \(\sqrt{t}\log t\) and curvature \(O(t^{-1})\).
+
+For the three paths at each vertex, join a fixed point to each
+incident interface inside the connected vertex piece and then
+follow the radial or \(z\)-coordinate on the adjacent region.
+Proposition~\ref{prop:count} therefore forces at least four
+complementary pieces and six products, including when twisted
+regions are allowed. To attain the bounds one must enlarge the
+joining regions to absorb the long outer cusp collars and arrange
+an isometric torus action on each enlarged product.
+
+\subsection{The angular coordinate at a seam}
+On an internal collar we can average the metric in the angular
+coordinate of \(k\) as in Section~\ref{sec:models}. At a seam we
+must match the angular coordinate of a hyperbolic half-collar to
+the existing angular coordinate of a joining region. We describe
+the positive end, where \(\beta\) denotes the fiber coordinate.
+Interchange \(\alpha,\beta\) for the negative end.
+
+Write \(\hat h=2e^{2\phi}k\) on the compact auxiliary double.
+As in Section~\ref{sec:models}, \(\phi,\hat u\) have bounded
+\(k\)-derivatives through every fixed order. On a half, the area
+of \(\hat h\) tends to \(8\pi\), the negative part of \(1+R_{\hat h}\)
+has integral at most \(I+O(\nu)\to0\), and
+\(\int R_{\hat h}\dd A_{\hat h}=-8\pi\). Thus
+\(\int|1+R_{\hat h}|\dd A_{\hat h}\to0\).
+Apply \eqref{eq:phi} on the double as before to obtain
+\(\phi\to0\) in \(L^2(k)\). Also
+\(\dd\hat u\to0\) in \(L^2(k)\) by \eqref{eq:graph-exp} and the
+annulus area bound. The estimates following \eqref{eq:strip}
+therefore apply to the exterior strips of every collar, at each
+fixed \(\lambda\).
+
+Consider an artificial cuff in one half. On \(-D_0\le x\le4\)
+the auxiliary metric is
+\(\hat h=\dd x^2+f(x)^2\dd\alpha^2\),
+where \(f(x)\) is comparable to \(w_0\to0\) and all positive-order
+derivatives of \(\log f\) are bounded. The \(k\)-length \(\ell\)
+of the cuff is comparable to \(w_0\) as well, with constants
+depending on \(D_0\). This whole band lies in the hyperbolic
+half-collar for late times. Each point is within bounded
+\(k\)-distance of the cuff by traveling radially, whereas leaving
+the collar takes unbounded distance. Write
+\[
+ k=\dd r^2+w(r)^2\dd\gamma^2,\qquad w(r)=\ell\cosh r
+\]
+in that collar, with \(r=0\) on the artificial cuff. On the band,
+\(r\) is bounded so \(w(r)\) is comparable to \(w_0\).
+
+Use the conformal coordinates on the universal strips
+\[
+ \zeta=\alpha+iT(x),\quad T(x)=\int_{-D_0}^x\frac{\dd t}{f(t)},
+ \qquad
+ \omega=\gamma+iY(r),\quad Y(r)=\int_0^r\frac{\dd t}{w(t)} .
+\]
+Choose the direction of \(\gamma\) so \(\omega(\zeta)\) is
+holomorphic. The lift satisfies \(\omega(\zeta+1)=\omega(\zeta)+1\)
+and is real along \(T=0\). Reflection gives the holomorphic
+extension to \(|\Im\zeta|<T(4)\). On this strip
+\(
+ |\omega'|= f/(\sqrt2 e^\phi w)\le C .
+\)
+The mean of \(\omega'-1\) along each period is zero. Its Fourier
+coefficient of index \(m\ne0\) at height zero is bounded by
+\(C e^{-2\pi |m|T(4)}\), by shifting the contour toward the
+appropriate edge. Since \(T(4)-T(3)\ge c/w_0\), summing the
+series and integrating the nonconstant modes gives, up to a real
+translation of \(\gamma\),
+\begin{equation}\label{eq:seam-fourier}
+ \omega(\zeta)=\zeta+O_i(e^{-c'/w_0})
+ \qquad (|\Im\zeta|\le T(3))
+\end{equation}
+through each derivative order \(i\), including zero.
+
+Choose a smooth function \(0\le\chi(x)\le1\) equal to zero up to \(x=1\)
+and to one from \(x=2\) on. In this band replace the coordinate
+\(\omega\) by
+\[
+ \widetilde\omega=\zeta+\chi(x)(\omega-\zeta).
+\]
+Keep \(\omega\) on the rest of the half-collar. The difference
+in parentheses is periodic, so the formula descends. In the scaled
+coordinates \(w_0\zeta,w_0\omega\) this is a change tending to
+the identity with all derivatives, by \eqref{eq:seam-fourier}.
+Indeed \(w_0T'(x)=w_0/f(x)\) is bounded above and below away from
+zero and has all derivatives bounded. The transition stays inside
+the target cylinder, since \(T(1)>0\) and \(T(2)+o(1)<T(3)<Y(R_i)\)
+for large time. Indeed at any point of \(x=3\) the coordinate \(r\)
+is bounded, so integrating \(1/w\) for one more unit gives
+\(Y(R_i)-Y(r)\ge c/w_0\). Use \eqref{eq:seam-fourier} there.
+The map from the compact half-collar to its coordinate cylinder is
+then a local diffeomorphism. It maps each boundary circle diffeomorphically to
+the corresponding boundary circle, and is therefore a degree-one
+covering. Near \(x=0\) its angular coordinate is exactly \(\alpha\)
+and its radial coordinate depends only on \(x\). In particular
+the actual side starts at the entire level \(\Im\widetilde\omega=T(0)\).
+
+\subsection{The adjusted metric}
+Take the four internal collars through their radii \(R_i\)
+from \eqref{eq:collar}. To each joining region \(|z|\le Z-W\)
+attach at both ends the portion of the corresponding half-collar
+from \(x=0\) out to \(r=R_i\). Use inverse images in the circle
+bundles for all these operations. This defines six disjoint
+product regions. In the internal collars take their hyperbolic
+angular coordinate. On the attached half-collars take
+\(\Re\widetilde\omega\), keeping \(\Im\widetilde\omega\) and the
+local fiber angle \(\beta\) fixed. Let \(\mathcal A\) average in the chosen angular
+coordinate, acting on the \emph{metric tensor} \(H\) by pullback.
+With a radial cutoff \(0\le\psi\le1\) equal to one through
+\(R_i\) and zero near and beyond \(R_i+1\) as in
+Section~\ref{sec:models}, put
+\[
+ H'=H+\psi(\mathcal A H-H)
+\]
+on these collars and half-collars in the actual manifold, and use
+\(H'=H\) elsewhere. This is smooth at each \(x=0\), since
+\(H=H_T\) there and the angular translation is already isometric.
+The two angular directions at opposite ends of a joining region
+correspond by the fixed integral swap. Thus each enlarged product
+has an isometric two-torus action on its whole length. The radial
+parameters fit by smooth monotone reparametrization.
+
+We check the tensor estimates in the only new part of the construction.
+Any angular orbit meeting the coordinate change at \(x\le2\)
+lies in \(x\le3\) for large time, by \eqref{eq:seam-fourier} and
+the positive lower bound for \(w_0T'\). Evaluate \(V(0)\) at the
+cut \(x=0\). In the lifted coordinates
+\[
+ \big(w_0\Re\widetilde\omega,\ w_0\Im\widetilde\omega,\
+                   e^{V(0)}\beta\big)
+\]
+on this band \(H=H_T\) is uniformly elliptic with all derivatives
+bounded. This follows first in
+\((w_0\alpha,x,e^{V(0)}\beta)\) by the slope and derivative
+bounds, then by the uniformly controlled coordinate change.
+Angular translation is ordinary translation with period \(w_0\).
+One extra derivative shows that the averaging error here is
+\(O_i(w_0)\) in \(C^i(H)\). This permits a radial-angular
+cross term in the interpolated coordinates.
+
+On the remaining orbits the averaging is in ordinary hyperbolic
+collar coordinates. It averages the two coefficients \(e^{2\phi}\)
+and \(e^{2u}\) of the warped product. The proof of
+\eqref{eq:angular}, applied to these functions, gives error
+\(O_i(\lambda)\), and \(o(1)\) at fixed \(\lambda\) on the
+exterior strips. As in \eqref{eq:metric-global}--\eqref{eq:metric-core},
+the vertical covector has uniformly bounded derivatives in the
+adapted metric. Using \eqref{eq:graph-approx} and the difference
+of connections formula we obtain, for every fixed \(i\),
+\begin{equation}\label{eq:multi-close}
+ \|H'-q\|_{C^i(q)}\le C_i\lambda+o(1),\qquad
+ \|H'-q\|_{C^i(q),\,\text{complement of product interiors}}=o(1).
+\end{equation}
+The constants multiplying \(\lambda\) are independent of it.
+The small terms tend to zero for fixed \(\lambda\).
+
+\subsection{Covers and verification of the conclusions}
+For \(d\ge1\) use the connected \(d\)-sheeted covering of the
+two-vertex, two-edge graph of the original sides that is a cycle
+with \(2d\) vertices. Concretely take \(d\) copies of each side.
+Glue corresponding first seams in the same copy and corresponding
+second seams from the positive side in copy \(i\) to the negative
+side in copy \(i+1\bmod d\). This is a covering of the original
+manifold. For \(r=1\) this suffices. There are \(2d\) seams and
+two internal cuffs on each of \(2d\) sides.
+
+\smallskip
+\noindent\emph{Increasing the genus without adding seams.}
+Here \(r\) denotes the genus parameter of Theorem~\ref{thm:graph}.
+On each side take a cyclic cover of the original base \(F\) of
+degree \(r\). On one pair of pants prescribe monodromies
+\((1,0,-1)\) in \(\Z/r\Z\) on the two internal cuffs and the
+external boundary in that order, using induced boundary orientations.
+On the other use \((-1,0,1)\). These define homomorphisms on the
+two pants because the boundary values sum to zero, and they agree
+on each internal circle because the induced orientations are opposite.
+Thus they extend over \(F\) by van Kampen, taking value zero on the
+extra path generator. Both pants lift connectedly. The first internal
+cuff lifts to one circle, the second to \(r\) circles, and each
+external boundary to one circle of degree \(r\). The covering base
+has Euler characteristic \(-2r\) and two boundary components, hence
+genus \(r\).
+
+Pair this base cover with the \(r\)-fold circle cover on the fiber.
+Each boundary torus lifts connectedly with subgroup
+\(r\Z\oplus r\Z\). Thus the coordinate interchanges lift to coordinate
+interchanges in suitable origins, giving a connected \(r^2\)-sheeted
+cover of the preceding manifold. Lemma~\ref{lem:minimal} still gives \(2d\) minimal tori
+and \(2d\) Seifert components. Lift the flow and models to this cover.
+The counts just computed apply at each time, since the internal
+curves are in the marked classes, moving the cuts only adds or removes
+boundary collars, and the flow gauges are isotopic to the identity.
+There are \(2d\) joining products and \(2d(r+1)\) internal products.
+The \(4d\) complementary pieces are products of a circle and a
+connected degree-\(r\) cover of a truncated pair of pants.
+
+Local metric estimates lift unchanged. For diameters we use that
+a connected Riemannian covering of degree \(D\) of a compact
+Riemannian manifold of intrinsic diameter \(b\) has diameter
+at most \(2Db\). Indeed the closed \(b\)-balls about the lifts of
+one point cover it by path lifting, and their intersection graph
+is connected. This applies also to pieces with boundary. Thus the
+upper diameter bound in \eqref{eq:main} lifts, and the lower bound
+follows by projection. For this fixed cover apply \eqref{eq:rescale}
+and Section~\ref{sec:cutoff} to obtain normalized initial conditions
+and precise cutoff. Smoothness on compact time intervals then
+extends the curvature estimate to the form in \eqref{eq:main}.
+
+\smallskip
+\noindent\emph{The nine conclusions.}
+In normalized units, the product tori are incompressible, either
+parallel to seams or over essential internal cuffs of the bases,
+using the block injections. This and the description of the
+complements give (e1), (e2), with (e6), (e9) vacuous. For (e3), the middle of each internal
+collar or joining region is at distance at least \(c\tau\) from
+either end of that collar or joining region, by first exit and
+the radial estimates. Lemma~\ref{lem:collar}(ii), the fiber lengths
+and the covering estimate bound the complementary intrinsic
+diameters for fixed \(\lambda\), giving (e4).
+
+For (e5) the torus actions lift in lattice coordinates as in
+Section~\ref{sec:models}. All orbit diameters below allow a fixed
+factor for the covering degree. In a joining region the
+tori have vanishing diameter and bounded second form in \(H_T\)
+by the two lengths and logarithmic slopes. On the band with
+changed coordinates, uniform ellipticity and the first derivative
+bounds in the scaled coordinates give the same conclusions, since
+the periods tend to zero and the orbits are coordinate planes.
+On ordinary collars the orbit diameters are at most
+\(C\lambda+o(1)\) and the second form is bounded by the base
+parallel curvature and \(|\dd u|\), as in Section~\ref{sec:models}.
+These bounds hold for both \(q,H'\) by the metric and connection
+comparisons.
+
+For (e7) the metric \(H'\) on each complementary piece is still
+a warped product, with a globally isometric fiber action and
+submersion to the base. The circle diameters tend uniformly to zero.
+Their geodesic curvatures are bounded in both metrics by the
+original logarithmic gradient bound and the connection comparison.
+The base metric is conformal to the lifted \(k\), between \(k\) and \(4k\),
+with bounded curvature by the derivative bounds on the conformal
+factor. The stronger approximation is \eqref{eq:multi-close}.
+For (e8) the normalized base areas are between \(r(2\pi-3\lambda)\)
+and \(8\pi r\). Taking \(\lambda\le1/4\) we can use \(a(\mu)=1\)
+and \(A_0=80\pi dr\) after the scaling in Section~\ref{sec:models}.
+The minimal decomposition determines \(2d\) and \(r\). Indeed the
+fundamental group of a block modulo its center is free of rank
+\(2r+1\).
+
+Undoing the gauge, the normalization and the parabolic scaling
+amounts at time \(t\) to transport by a diffeomorphism and
+multiplication by \(t+\Lambda^2\) as before. Apply exactly the
+diagonal choice of thresholds in Section~\ref{sec:models} to
+\eqref{eq:multi-close} and these bounds. Lemma~\ref{lem:diagonal}
+gives a single \(\eps(t)\to0\), fixed finite \(B(\mu),T_0(\mu)\),
+and the stated
+metric and orbit estimates for every \(t\ge T_0(\mu)\).
+
+Finally, use the graph of the lifted regions of Section~\ref{sec:graph-map},
+before adjoining the outer half-collars to the joining products.
+It has \(4d\) vertices, \(2d(r+2)\) unit edges and no loops.
+Each vertex has \(r+2\) distinct incident edges. The same radial
+formulas define the Lipschitz map, and the lifted vertex pieces
+are connected, giving surjectivity on fundamental groups.
+Every vertex again admits paths over three arms of its star.
+Proposition~\ref{prop:count} gives
+\[
+ k_t\ge4d,\qquad p_t-k_t+1\ge 2d(r+2)-4d+1=2dr+1.
+\]
+Thus \(p_t\ge2d(r+2)\), with both lower bounds attained by the
+lifted models. This completes the proof of
+Theorem~\ref{thm:graph}.\hfill\(\square\)
+
+\section{The diameter bound and Thurston geometry}\label{sec:scope}
+
+The zero Euler number examples have geometry \(\HH^2\times\R\),
+and the nonzero Euler number examples have geometry \(\SLt\)
+\cite[\S12.4 and Proposition~12.6.7]{M}. Thus neither geometry
+implies the diameter estimate of Question~1.7 for arbitrary initial
+metrics. These are precisely the two remaining aspherical model
+geometries singled out in \cite[\S1.4]{L26}. The examples disprove
+the expectation in \cite[Remark~1.4]{L10} that failure of this diameter
+bound under Type~III curvature control entails several geometric pieces.
+
+On every one of the same bundles the bound \emph{can} hold for
+other initial data. Fix \(K_k=-1\) and \(\dd\omega_0=F\dd A_k\) for
+a constant \(F\). In the original time and scale,
+\(x(t)k+y(t)\omega_0^2\) solves Ricci flow if
+\[
+ x'=2+F^2 y/x,\qquad y'=-F^2 y^2/x^2 ,
+\]
+by \eqref{eq:curvature}, or \cite[(24)--(25)]{BF}. With positive
+initial data, \(x\ge x(0)+2t\), \(y\le y(0)\) and
+\((1/y)'=F^2/x^2\) has bounded integral on its interval of existence.
+Thus the solution exists for all time, \(x=O(1+t)\), and horizontal
+lifting gives the asserted upper bound. One can normalize the initial
+data and ensure precise cutoff as in Section~\ref{sec:cutoff}.
+
+There is also a local stability result in the product case.
+Knopf \cite[Theorem~1 and (3.3)]{Kn} fixes the hyperbolic base and
+constant radius before choosing a neighborhood of the product in
+the space of locally \(\R\)-invariant data. Before parabolic
+enlargement our genus-two warped products lift to this setting on
+\(\R\times\Sigma\), with \(\kappa=-1\), zero connection potential
+and initial base curvature \(-1/2\). In Knopf's vertical normalization
+the log radius is \(\log\rho+u\). Its initial variation tends to zero
+in each fixed order with \(a\). The base varies too, with initial
+systole at most \(\sqrt2\,b\) for \(b\) chosen small \emph{after} \(a\).
+The cited result gives no uniform neighborhood in this degeneration.
+
+For context, a closed hyperbolic component satisfies the estimate by
+\cite[Theorem~1.4(a)]{BI}. In the Euclidean, Nil and Sol geometries,
+Lott's recent preprint \cite[Theorem~1.1]{L26} gives the bound for
+every immortal flow on a closed connected three-manifold of the
+indicated type. It applies after translating a smooth tail to time
+zero. In the first two cases the rescaled spaces converge to a
+point and in the third to a compact circle or interval.
+Neither spherical nor \(S^2\times\R\) geometry occurs on an aspherical
+smooth tail.
+
+Here \emph{geometry} refers to a locally homogeneous model. Having a
+connected complement after cutting need not mean that the minimal
+system is empty. For instance, cutting a Sol torus bundle along a fiber gives
+one product piece in Definition~2.7. The examples of Theorem~\ref{thm:main}
+answer Question~1.7 under either reading, since their minimal system is empty. In the other
+direction, a diameter bound \(O(\sqrt t)\) on a closed orientable
+smooth tail forces a locally homogeneous model for the underlying
+manifold, by \cite[Proposition~3.5 and its proof]{L10}. After a time
+shift the solution is immortal and the other hypothesis, sectional
+curvature \(O(t^{-1})\), follows from \cite[Corollary~1.2]{BI}.
+In particular the bound must fail on a manifold admitting no such
+model, even when the cut-open manifold happens to be connected.
+
+\appendix
+\section{Two points about the published formulation}\label{app:formulation}
+
+The proofs above use \(p=0\) and exhibit global circle actions
+on the complementary pieces. Here we isolate two issues that can
+arise outside this setting. Neither is needed for
+Corollary~\ref{cor:negative}.
+
+\subsection{A qualification about global circle actions}
+The implication from a diameter bound to \(m_t=0\) in Section~\ref{sec:conditions}
+assumes the existence of admissible choices. There is a reason to
+retain this proviso when reading (e7) literally. For Seifert
+fibrations over nonorientable bases, the local fiber translations
+need not define a global circle action, even on an orientable
+three-manifold.
+
+For example, take for \(B\) the closed nonorientable hyperbolic surface
+of genus three obtained from a hyperbolic pair of pants by identifying
+each boundary geodesic to itself by a translation through half its length.
+This is smooth by the even Fermi formula \eqref{eq:collar} and
+adds a one-sided circle at each cuff. Let \((\Sigma,k)\) be its
+oriented double cover with deck involution \(\iota\). Set
+\[
+ N_B=(\Sigma\times S^1)/\big((x,\theta)\sim(\iota x,-\theta)\big).
+\]
+It is closed, orientable, aspherical and Seifert, with empty minimal
+system. Its two-sheeted cover rules out (a)--(d) as in Section~\ref{sec:conditions}.
+The product Ricci flow \((1+2t)k+\dd\theta^2\) descends to \(N_B\)
+and has diameter \(O(\sqrt t)\). It can be scaled to have normalized
+initial conditions and satisfies precise cutoff by Section~\ref{sec:cutoff}.
+
+For small fixed \(\mu\), (e3) and (e5) would force \(m_t=0\).
+Yet no global circle action on \(N_B\) has the fibers of a Seifert
+fibration as its orbits. To see this, first note that the center of
+\(\pi_1 N_B\) is trivial. A central element projects to an isometry
+of \(\HH^2\) commuting with the surface subgroup \(\pi_1\Sigma\).
+It therefore fixes individually the endpoints of two distinct
+translation axes and is the identity on \(\HH^2\). The kernel is
+the infinite cyclic fiber group, inverted by a lift of an
+orientation-reversing loop of \(B\).
+
+A circle action would lift as a real action on
+\(\HH^2\times\R\) by lifting the path of maps starting with the
+identity. The lifted maps commute with deck transformations by
+uniqueness of lifts, so the time-one map for a period-one
+parametrization is central in the deck group. It is therefore the
+identity. Average each lifted orbit in the hyperboloid model
+\(\HH^2\subset\R^{2,1}\) and in \(\R\), normalizing the first
+average to Lorentz square \(-1\). This is possible since the future
+timelike cone is convex. The resulting map is equivariant, since
+deck transformations act by Lorentz transformations and affine
+isometries of the line. It is equivariantly homotopic to the identity
+by geodesic interpolation. Downstairs the map has degree one and is
+constant on every orbit. If those orbits were Seifert fibers,
+it would factor through the underlying two-dimensional base,
+whose third homology vanishes. This contradiction proves the claim.
+
+Thus a literal global-action requirement gives a separate obstruction
+to the list as printed. The construction of Theorem~\ref{thm:main}
+exhibits a diameter obstruction even with global fiber translations
+and all the admissible data available.
+
+\subsection{Several geometric pieces and the published cusp cutoff}
+Question~1.6 is universal over all components in case (e). Both
+constructions disprove it on manifolds with \(p=0\) and with all
+the nonminimal data explicitly realized. For manifolds with cusped
+hyperbolic pieces there is a separate quantifier issue in the printed
+statement. We record it to distinguish its effect from the pinching
+proved above.
+
+\begin{proposition}\label{prop:cusp}
+If there is a cusped hyperbolic piece, (e4) and (e6) as printed
+in \cite[p.~764]{BI} cannot hold together for any family of
+metrics. In particular there are smooth immortal flows on closed
+orientable manifolds with two hyperbolic pieces for which the full
+list as printed precludes an admissible minimal choice.
+\end{proposition}
+
+\begin{proof}
+Fix \(\mu>0\). In (e6), \(H^{(b)}\) denotes truncation of all cusps
+of a fixed finite-volume hyperbolic piece \(H\) along horotori of
+area \(b\). Choose a small fixed \(b_0\) and an interior point of
+\(H^{(b_0)}\). Every path from that point to the boundary of
+\(H^{(b)}\), \(b<b_0\), has length at least
+\(\tfrac12\log(b_0/b)\), since the metric out a cusp is
+\(\dd r^2+e^{-2r}g_{\rm flat}\).
+Clause (e6) asks for a diffeomorphism
+\(\Phi_t:H^{(\eps(t))}\to M_{j,t}\) with
+\((4t)^{-1}\Phi_t^*G(t)\) within \(\eps(t)\) of the hyperbolic metric
+in \(C^{\lfloor\eps(t)^{-1}\rfloor}\).
+Even the order-zero conclusion gives
+\[
+ \frac{\diam_t M_{j,t}}{\sqrt t}
+ \ \ge\ (1-o(1))\log\frac{b_0}{\eps(t)}
+ \ \longrightarrow\ \infty .
+\]
+This holds for ambient diameter as well, by stopping every path to
+the boundary at its first boundary hit. Yet (e4) bounds this same
+quantity by \(B(\mu)\) for \emph{all} \(1\le j\le k_t\).
+
+Take the double \(D C\) of a compact horotorus truncation \(C\)
+of an orientable one-cusped hyperbolic three-manifold, as in
+\cite[Example~2.3]{L10}. For example, take the figure-eight knot
+complement \cite[\S\S14.1.6, 15.1.4]{M}. Each half is a retract by
+folding, and the cusp torus is incompressible in each half
+\cite[Proposition~4.2.20]{M}. The double is aspherical. Indeed in the doubled collar the metric
+\(\dd s^2+e^{2|s|}g_{\rm flat}\) can be smoothed by replacing
+\(|s|\) with a smooth convex function \(p\) equal to \(|s|\) outside
+a small interval, obtained by convolution with an even mollifier.
+The sectional curvatures of the coordinate planes are
+\(-p''-(p')^2\) and \(-(p')^2\), and the curvature operator is
+diagonal in this frame. Cartan--Hadamard
+\cite[Theorem~1.7.9]{M} applies, and the double is irreducible by
+\cite[Proposition~2.3]{BC}.
+
+The displayed torus system is minimal. The double is not closed
+hyperbolic because it contains the incompressible torus. If it were
+Seifert, it would be finitely covered by a circle bundle over a
+closed surface of genus at least two, by \cite[Proposition~10.3.26]{M}.
+Indeed its group contains the finite-volume hyperbolic lattice
+\(\Gamma=\pi_1 C\), which is not virtually solvable by
+\cite[Corollary~5.1.11]{M} applied also to finite covers. This
+also excludes (b)--(d) of Theorem~1.4.
+In the putative bundle group the finite-index subgroup
+\(\Gamma'\) of \(\Gamma\) obtained by intersection still contains
+a rank-two abelian cusp subgroup. Its projection to the surface
+group must have a kernel on that subgroup, since abelian subgroups
+of the surface group are cyclic by the axis argument. Thus
+\(\Gamma'\) meets the central fiber nontrivially. This contradicts
+\cite[Corollary~5.1.10]{M}, which excludes a nontrivial abelian
+normal subgroup in a finite-covolume hyperbolic lattice.
+
+By \cite[Corollary~1.3]{BI}, the vanishing of \(\pi_2,\pi_3\)
+provides a smooth immortal flow on this double. Parabolic enlargement
+normalizes its initial data, and Section~\ref{sec:cutoff} verifies
+precise cutoff.
+\end{proof}
+
+The proof in \cite[pp.~1065--1066]{BD} obtains the diameter bound
+from area estimates for the Seifert bases. Restricting (e4) to
+\(j>p\) removes the conflict in Proposition~\ref{prop:cusp}.
+It leaves Theorems~\ref{thm:main}--\ref{thm:graph} unchanged.
+The cusp argument gives no obstruction to minimality
+for that modified formulation on the double.
+
+\microtypesetup{expansion=false}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{B13}
+R. H. Bamler,
+\emph{Long-time analysis of 3 dimensional Ricci flow III},
+\href{https://arxiv.org/abs/1310.4483v1}{arXiv:1310.4483v1} (2013).
+
+\bibitem{BI}
+R. H. Bamler,
+\emph{Long-time behavior of 3-dimensional Ricci flow, Introduction},
+Geom. Topol. \textbf{22} (2018), 757--774.
+\href{https://doi.org/10.2140/gt.2018.22.757}{doi:10.2140/gt.2018.22.757}.
+
+\bibitem{BA}
+R. H. Bamler,
+\emph{Long-time behavior of 3-dimensional Ricci flow, A. Generalizations of
+Perelman's long-time estimates},
+Geom. Topol. \textbf{22} (2018), 775--844.
+\href{https://doi.org/10.2140/gt.2018.22.775}{doi:10.2140/gt.2018.22.775}.
+
+\bibitem{BC}
+R. H. Bamler,
+\emph{Long-time behavior of 3-dimensional Ricci flow, C. 3-manifold
+topology and combinatorics of simplicial complexes in 3-manifolds},
+Geom. Topol. \textbf{22} (2018), 893--948.
+\href{https://doi.org/10.2140/gt.2018.22.893}{doi:10.2140/gt.2018.22.893}.
+
+\bibitem{BD}
+R. H. Bamler,
+\emph{Long-time behavior of 3-dimensional Ricci flow, D. Proof of the
+main results},
+Geom. Topol. \textbf{22} (2018), 949--1068.
+\href{https://doi.org/10.2140/gt.2018.22.949}{doi:10.2140/gt.2018.22.949}.
+
+\bibitem{BK}
+R. H. Bamler and B. Kleiner,
+\emph{Uniqueness and stability of Ricci flow through singularities},
+Acta Math. \textbf{228} (2022), 1--215.
+\href{https://doi.org/10.4310/ACTA.2022.v228.n1.a1}{doi:10.4310/ACTA.2022.v228.n1.a1}.
+
+\bibitem{BF}
+A. Bazdar and G. Fotopoulos,
+\emph{The Ricci flow for circle bundles over surfaces},
+Math. Methods Appl. Sci. \textbf{48} (2025), 8493--8504.
+\href{https://doi.org/10.1002/mma.10515}{doi:10.1002/mma.10515}.
+Equation numbers refer to \href{https://arxiv.org/abs/1802.05363v2}{arXiv:1802.05363v2}.
+
+\bibitem{BR}
+R. Buzano and M. Rupflin,
+\emph{Smooth long-time existence of Harmonic Ricci Flow on surfaces},
+J. Lond. Math. Soc. (2) \textbf{95} (2017), 277--304.
+\href{https://doi.org/10.1112/jlms.12005}{doi:10.1112/jlms.12005}.
+
+\bibitem{KL}
+B. Kleiner and J. Lott,
+\emph{Notes on Perelman's papers},
+Geom. Topol. \textbf{12} (2008), 2587--2855.
+References are to the revised version
+\href{https://arxiv.org/abs/math/0605667v5}{arXiv:math/0605667v5} (2013).
+
+\bibitem{Kn}
+D. Knopf,
+\emph{Convergence and stability of locally \(\R^N\)-invariant
+solutions of Ricci flow},
+J. Geom. Anal. \textbf{19} (2009), 817--846.
+\href{https://doi.org/10.1007/s12220-009-9091-x}{doi:10.1007/s12220-009-9091-x}.
+
+\bibitem{List}
+B. List,
+\emph{Evolution of an extended Ricci flow system},
+Comm. Anal. Geom. \textbf{16} (2008), 1007--1048.
+\href{https://doi.org/10.4310/CAG.2008.v16.n5.a5}{doi:10.4310/CAG.2008.v16.n5.a5}.
+
+\bibitem{L10}
+J. Lott,
+\emph{Dimensional reduction and the long-time behavior of Ricci flow},
+Comment. Math. Helv. \textbf{85} (2010), 485--534.
+\href{https://doi.org/10.4171/CMH/203}{doi:10.4171/CMH/203}.
+
+\bibitem{LS}
+J. Lott and N. \v Se\v sum,
+\emph{Ricci flow on three-dimensional manifolds with symmetry},
+Comment. Math. Helv. \textbf{89} (2014), 1--32.
+\href{https://doi.org/10.4171/CMH/311}{doi:10.4171/CMH/311}.
+
+\bibitem{L26}
+J. Lott,
+\emph{Under Ricci flow, a 3-torus goes flat},
+\href{https://arxiv.org/abs/2608.30027}{arXiv:2608.30027} (2026).
+References are to the
+\href{https://math.berkeley.edu/~lott/riccitorus.pdf}{preprint dated September 13, 2026}.
+
+\bibitem{M}
+B. Martelli,
+\emph{An Introduction to Geometric Topology},
+\href{https://people.dm.unipi.it/martelli/Geometric_topology.pdf}{version~4}
+(September 2025).
+
+\bibitem{Mu}
+R. M\"uller,
+\emph{Ricci flow coupled with harmonic map flow},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{45} (2012), 101--142.
+\href{https://doi.org/10.24033/asens.2161}{doi:10.24033/asens.2161}.
+
+\bibitem{Shi}
+W.-X. Shi,
+\emph{Deforming the metric on complete Riemannian manifolds},
+J. Differential Geom. \textbf{30} (1989), 223--301.
+\href{https://doi.org/10.4310/jdg/1214443292}{doi:10.4310/jdg/1214443292}.
+
+\bibitem{Simon}
+M. Simon,
+\emph{Deformation of \(C^0\) Riemannian metrics in the direction of their Ricci curvature},
+Comm. Anal. Geom. \textbf{10} (2002), 1033--1074.
+\href{https://doi.org/10.4310/CAG.2002.v10.n5.a7}{doi:10.4310/CAG.2002.v10.n5.a7}.
+\end{thebibliography}
+\end{document}
